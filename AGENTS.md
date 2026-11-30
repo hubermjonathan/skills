@@ -10,9 +10,9 @@ them. Add a plugin only when a skill's audience matches none of the existing one
   `send-slack-message`, `create-qr-code`. Name a skill that holds a standard by its topic:
   `principles`, `technical-writing`.
 - The skill folder name and the `name` in frontmatter match.
-- Skill names stay unique across this repo and `hubermjonathan/skills-work`, whose skills install
-  beside these. `npx skills` installs skills flat by name, and a bare `/<name>` runs a skill, so a
-  reused name hides another.
+- Skill names stay unique across this repo, `hubermjonathan/skills-work`, and
+  `OfferUp/ou-internal-tools`, whose skills install beside these. `npx skills` installs skills flat
+  by name, and a bare `/<name>` runs a skill, so a reused name hides another.
 - Name a plugin for its audience, in kebab-case: `engineering`, `design-profile`.
 
 ## Agent agnostic
@@ -61,6 +61,10 @@ marketplace at `.agents/plugins/marketplace.json`, because Codex reads that file
 - A plugin's `dependencies` list each plugin whose skills it tells the agent to invoke by name,
   and each plugin whose skill one of its skills overlays, such as a `<topic>-conventions` skill
   that adds a company's rules to a public skill.
+- Some skills also ship to `OfferUp/ou-internal-tools` by `git-subdir`: the whole `communication`
+  plugin, and `walk-through-pr` on its own. When a skill that ships there invokes a skill outside
+  what ships, that marketplace needs a matching entry. Skills in `communication` invoke only skills
+  in `communication`.
 - Leave `version` out of the manifest, so each commit counts as a new version and an update always
   pulls it.
 - To rename a plugin, map its old name to its new name in `renames`, so existing installs follow

@@ -24,13 +24,15 @@
       "name": "agents",
       "displayName": "Agents",
       "description": "Run agents and improve their skills: parallel workers, decision logs, session transcripts, and skill audits",
-      "source": "./plugins/agents"
+      "source": "./plugins/agents",
+      "dependencies": ["communication"]
     },
     {
       "name": "design-profile",
       "displayName": "Design profile",
       "description": "Create and use design profiles for HTML pages",
-      "source": "./plugins/design-profile"
+      "source": "./plugins/design-profile",
+      "dependencies": ["communication"]
     }
   ],
   "renames": {

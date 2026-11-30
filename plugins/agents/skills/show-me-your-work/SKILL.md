@@ -37,7 +37,7 @@ ts	run	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you'd tell a teammate what you did.
+Write each entry the way you'd tell a teammate what you did, and invoke the `technical-writing` and `unslop` skills on it.
 
 Use the helper `scripts/log.sh <logfile> <run> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs and newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote.
 

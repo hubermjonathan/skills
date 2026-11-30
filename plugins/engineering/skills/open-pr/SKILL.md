@@ -13,7 +13,7 @@ The user's instructions win over the defaults below.
 3. Bump a version only when the repo, the user, or another skill says to.
 4. Commit and push.
 5. Invoke the `verify` skill for the `Checks and claims` evidence, unless the caller already has evidence for the head commit.
-6. Write the title and body in the format below.
+6. Write the title and body in the format below, and invoke the `technical-writing` and `unslop` skills on them.
 7. Open it ready for review with `gh pr create`. Never open a draft.
 8. Reply with the PR url.
 

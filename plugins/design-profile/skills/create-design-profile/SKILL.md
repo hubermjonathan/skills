@@ -60,7 +60,7 @@ Then go to step 5.
 
 ### Pick the source
 
-When several candidates exist, ask which is canonical. A legacy native theme and a current web theme disagree, and mining the deprecated one poisons everything after it. If the source is a repo that isn't cloned or a file you can't read, ask for a path or an export instead of guessing. Ask whether the design system ships an icon set worth including.
+When several candidates exist, ask which is canonical. A legacy native theme and a current web theme disagree, and mining the deprecated one poisons everything after it. If the source is a repo that isn't cloned or a file you can't read, ask for a path or an export instead of guessing. Ask whether the design system ships an icon set worth including. Ask all of these through the `grill-me` skill.
 
 ### Mine with one subagent per domain
 

@@ -18,7 +18,7 @@ description: >
 
 ## Per event
 
-- `check_failed`: confirm it on the current head with `gh pr checks <n>` first, since the watcher can report a superseded run. Then read the failing log (`gh run view <run-id> --log-failed`). Fix it if this diff caused it. If not, say so in a PR comment and keep going.
+- `check_failed`: confirm it on the current head with `gh pr checks <n>` first, since the watcher can report a superseded run. Then read the failing log (`gh run view <run-id> --log-failed`). Fix it if this diff caused it. If not, invoke the `comment-pr` skill to say so in a PR comment, and keep going.
 - `check_passed`: note it.
 - `review_comment`: invoke the `address-feedback` skill.
 - `review_decision`: on `CHANGES_REQUESTED`, invoke the `address-feedback` skill. `APPROVED` satisfies the review requirement.
