@@ -621,8 +621,7 @@ def main(argv):
       {overview_html}
     </div>
   </header>
-  <section class="steps"><h2>Read it in this order</h2><ol>{order}</ol>
-    <p class="hint">The code for each area sits beside it. Click a line to comment on it. Mark a file or an area viewed to fold it away.</p></section>
+  <section class="steps"><h2>Read it in this order</h2><ol>{order}</ol></section>
   {sections}
 </main>
 <div id="line-actions" class="actions" hidden><button type="button" class="pill" data-act="here">Comment here</button><a class="pill" data-act="gh" {EXTERNAL}>Comment on GitHub {ICON}</a></div>
@@ -683,10 +682,8 @@ section { border: 1px solid var(--ou-border); border-radius: var(--ou-radius-md)
 .steps strong { display: block; font-size: var(--ou-size-body-lg); line-height: 1.4; margin-top: var(--ou-space-half); }
 .steps p { margin: var(--ou-space-1) 0 0; font-size: var(--ou-size-body); line-height: 1.6; color: var(--ou-text-secondary); }
 .steps p.c { font-size: var(--ou-size-caption); }
-.steps .hint { margin-top: var(--ou-space-3); }
-.gist, .hint { color: var(--ou-text-secondary); }
 .num { color: var(--ou-accent-pressed); margin-right: var(--ou-space-half); }
-.gist { margin: 0 0 var(--ou-space-2); }
+.gist { margin: 0 0 var(--ou-space-2); color: var(--ou-text-secondary); }
 .delta { display: grid; gap: var(--ou-space-1); margin: 0 0 var(--ou-space-2); }
 .delta > div { display: grid; grid-template-columns: 72px 1fr; gap: var(--ou-space-2); padding: var(--ou-space-1) var(--ou-space-2); border-left: 3px solid var(--ou-text-hint); }
 .delta > .after { border-left-color: var(--ou-accent); }
@@ -716,7 +713,6 @@ section { border: 1px solid var(--ou-border); border-radius: var(--ou-radius-md)
 .also { display: inline; }
 .also summary { display: inline; cursor: pointer; color: var(--ou-text-secondary); }
 .also[open] { display: block; }
-.hint { font-size: var(--ou-size-body); margin: var(--ou-space-2) 0 0; }
 .hk { margin: 0; padding: 0; list-style: none; font-size: var(--ou-size-body); }
 .hk li { margin: 0 0 var(--ou-space-half); }
 .area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ou-space-1) var(--ou-space-3); align-items: start; }
