@@ -75,4 +75,4 @@ Test each wording before proposing it. Copy the skills, make the edit in the cop
 
 ## 7. Report and wait
 
-Show one table: each rule, its hits out of firings, its misses by kind, and the fix with its test counts. Then invoke the `grill-me` skill to ask which fixes to apply.
+Show one table: each rule, its hits out of firings, its misses by kind, and the fix with its test counts. Change nothing until the user picks the fixes to apply.

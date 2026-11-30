@@ -41,7 +41,7 @@ Then check the Accepted list yourself: an item a hook, script, lint rule, or per
 
 ## 4. Present and wait
 
-Show the Accepted, Rejected, and Backlog output, numbered, with Accepted in the synthesizer's order, highest impact first. Then invoke the `grill-me` skill to ask which rows to apply. They may approve a subset or redirect a routing. Config changes shape every future session, so nothing is applied without a yes.
+Show the Accepted, Rejected, and Backlog output, numbered, with Accepted in the synthesizer's order, highest impact first. Wait for the user to pick. They may approve a subset or redirect a routing. Config changes shape every future session, so nothing is applied without a yes.
 
 ## 5. Apply
 
