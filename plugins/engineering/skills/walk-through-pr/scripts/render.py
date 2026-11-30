@@ -253,9 +253,9 @@ def check(data, files, diff, owners):
                 warnings.append(f"{name}: the change at {c.get('where')} joins clauses with a semicolon, so split it into rows")
             hunks = diff.get(path, {}).get("hunks")
             if hunks and not lines:
-                warnings.append(f"{name}: the change at {path} names no lines, so the code pane can't mark it")
+                warnings.append(f"{name}: the change at {path} names no lines, so the code pane shows it at the top of the file")
             elif hunks and not any(in_span(l, span(lines)) for h in hunks for l in h["lines"]):
-                warnings.append(f"{name}: the change at {c.get('where')} points at lines outside the diff, so the code pane marks nothing")
+                warnings.append(f"{name}: the change at {c.get('where')} points at lines outside the diff, so the code pane shows it at the top of the file")
         seen.update(a["tests"]["files"])
         if words(a.get("gist")) > WORD_CAPS["gist"]:
             warnings.append(f"{name}: gist runs past {WORD_CAPS['gist']} words")
@@ -373,13 +373,16 @@ class Code:
         fd = self.diff.get(path)
         head = self.head_link(path)
         wrap = lambda body: block(head, body, short_id(tid, json.dumps(fd)), path, closed, bid)
+        lines = [l for h in fd["hunks"] for l in h["lines"]] if fd else []
+        hit = lambda m: m[1] and any(in_span(l, m[1]) for l in lines)
+        lead = "".join(f'<tr class="lbl" id="{k}"><td colspan="3">{label}</td></tr>' for k, s, label in marks if not hit((k, s, label)))
+        marks = [m for m in marks if hit(m)]
         if not fd or fd["binary"] or not fd["hunks"]:
-            note = "Binary file" if fd and fd["binary"] else "No line changes"
-            return set(), wrap(f'<p class="nodiff">{note}. Open it on GitHub to see it.</p>')
-        lines = [l for h in fd["hunks"] for l in h["lines"]]
+            note = f'<p class="nodiff">{"Binary file" if fd and fd["binary"] else "No line changes"}. Open it on GitHub to see it.</p>'
+            return wrap(f'<div class="fwrap"><table class="diff">{lead}</table>{note}</div>' if lead else note)
         head += f' <span class="stat">+{sum(l["kind"] == "+" for l in lines)} −{sum(l["kind"] == "-" for l in lines)}</span>'
         gap = self.gap if expand else lambda *_: ""
-        placed, body, prev = set(), [], (1, 1)
+        placed, body, prev = set(), [lead], (1, 1)
         for h in fd["hunks"]:
             body.append(gap(path, prev[1], h["new"] - 1, h["old"] - h["new"], True))
             for l in h["lines"]:
@@ -392,7 +395,7 @@ class Code:
             prev = (h["end_old"], h["end_new"])
         body.append(gap(path, prev[1], len(self.head(path) or []), prev[0] - prev[1], False))
         gh = html.escape(self.files.href(path))
-        return placed, wrap(f'<div class="fwrap"><table class="diff" id="{tid}" data-pr="{gh}" data-lang="{lang(path)}">{"".join(body)}</table></div>')
+        return wrap(f'<div class="fwrap"><table class="diff" id="{tid}" data-pr="{gh}" data-lang="{lang(path)}">{"".join(body)}</table></div>')
 
     def callers(self, path, hits, tid):
         src, notes, ranges = self.read("base", path), collections.defaultdict(list), []
@@ -416,15 +419,6 @@ class Code:
         return block(self.head_link(path), table, tid, path)
 
 
-def change_html(c, target, targets, files):
-    lines = split_where(c.get("where"))[1]
-    also = c.get("also") or []
-    more = (f' <details class="also"><summary>and {len(also)} more</summary>'
-            f'{" ".join(files.link(p, href="#" + targets[p]) for p in also)}</details>' if also else "")
-    return (f'<li>{chip(c.get("role"))} {esc(c.get("change"))}'
-            f'{" " + files.link(c.get("where"), "L" + lines, "#" + target) if lines else ""}{more}</li>')
-
-
 def area_html(i, a, aid, code):
     files = code.files
     b, s, main = a.get("behavior"), a.get("sketch"), is_main(a)
@@ -435,17 +429,18 @@ def area_html(i, a, aid, code):
     for j, c in enumerate(a["changes"]):
         by_file.setdefault(split_where(c.get("where"))[0], []).append((j, c))
     also = [p for c in a["changes"] for p in c.get("also") or [] if p not in by_file]
-    blocks, targets, placed = [], {}, set()
+    blocks, targets, roles = [], {}, collections.defaultdict(dict)
+    for c in a["changes"]:
+        for p in [split_where(c.get("where"))[0], *(c.get("also") or [])]:
+            roles[p][c.get("role")] = True
     for k, path in enumerate(list(by_file) + list(dict.fromkeys(also))):
         fid = targets[path] = f"{aid}-f{k}"
-        marks = [(f"{aid}-c{j}", span(split_where(c["where"])[1]), f'{chip(c.get("role"))} {esc(c.get("change"))}')
-                 for j, c in by_file.get(path, []) if split_where(c["where"])[1]]
-        got, fb = code.block(path, marks, True, short_id(aid, path), fid)
-        placed.update(got)
-        blocks.append(fb)
+        marks = [(f"{aid}-c{j}", (ln := split_where(c["where"])[1]) and span(ln), f'{chip(c.get("role"))} {esc(c.get("change"))}')
+                 for j, c in by_file.get(path, [])]
+        blocks.append(code.block(path, marks, True, short_id(aid, path), fid))
     tests = a["tests"]
     if tests["files"]:
-        blocks.append('<p class="label">Tests</p>' + "".join(code.block(p, [], True, short_id(aid, p))[1] for p in tests["files"]))
+        blocks.append('<p class="label">Tests</p>' + "".join(code.block(p, [], True, short_id(aid, p)) for p in tests["files"]))
     reach = a["reach"]
     if reach:
         blocks.append('<p class="label">Callers outside this PR</p>')
@@ -459,13 +454,10 @@ def area_html(i, a, aid, code):
             blocks.append(code.callers(path, shown, short_id(aid, "caller", *(str(r.get("where")) for _, r in hits))))
         blocks += [block(f'<span>{esc(r.get("note"))}</span> {files.link(str(r.get("where")))}', "", k, path, bid=k)
                    for k, r in hits if not lines.get(k)]
-    rows = "".join(f'<li>{files.link(path, href="#" + targets[path])}<ul>'
-                   f'{"".join(change_html(c, f"{aid}-c{j}" if f"{aid}-c{j}" in placed else targets[path], targets, files) for j, c in cs)}</ul></li>'
-                   for path, cs in by_file.items())
-    facts = [("Changes", f'<ul class="changes">{rows}</ul>' if rows else "<p>Only tests change in this area.</p>")]
+    rows = "".join(f'<li>{files.link(p, href="#" + fid)}{"".join(" " + chip(r) for r in roles[p] if r in CHIPS)}</li>' for p, fid in targets.items())
+    facts = [("Changes", f"<ul>{rows}</ul>" if rows else "<p>Only tests change in this area.</p>")]
     if main or reach:
-        facts.append(("Callers outside this PR", "<ul>" + "".join(f'<li>{esc(r.get("note"))} {files.link(r.get("where"), href=f"#{aid}-x{j}")}</li>'
-                                                                  for j, r in enumerate(reach)) + "</ul>"
+        facts.append(("Callers outside this PR", "<ul>" + "".join(f'<li>{files.link(p, href="#" + hits[0][0])}</li>' for p, hits in by_path.items()) + "</ul>"
                       if reach else "<p>Nothing outside this PR calls the changed code.</p>"))
     covered, gaps = tests.get("covered") or [], tests.get("missing") or []
     if main or covered or gaps:
@@ -522,7 +514,7 @@ def housekeeping_html(housekeeping, code):
     for k, h in enumerate(housekeeping):
         path = split_where(h.get("where"))[0]
         items.append(f'<li>{esc(h.get("note"))} {files.link(path, href=f"#hk-{k}")}</li>')
-        blocks.append(code.block(path, [], False, short_id("housekeeping", path), f"hk-{k}", True)[1])
+        blocks.append(code.block(path, [], False, short_id("housekeeping", path), f"hk-{k}", True))
     key = short_id("housekeeping", *(json.dumps(code.diff.get(split_where(h.get("where"))[0])) for h in housekeeping))
     return f"""
 <section class="area" id="housekeeping" data-key="{key}">
@@ -708,11 +700,6 @@ section { border: 1px solid var(--ou-border); border-radius: var(--ou-radius-md)
 .facts .tests { list-style: disc; padding-left: 1.25em; }
 .facts .tests + p { margin-top: var(--ou-space-1); }
 .facts .chip { vertical-align: 0.5px; }
-.changes > li { margin: 0 0 var(--ou-space-1); }
-.changes ul { margin: var(--ou-space-half) 0 0; padding-left: var(--ou-space-3); list-style: disc; }
-.also { display: inline; }
-.also summary { display: inline; cursor: pointer; color: var(--ou-text-secondary); }
-.also[open] { display: block; }
 .hk { margin: 0; padding: 0; list-style: none; font-size: var(--ou-size-body); }
 .hk li { margin: 0 0 var(--ou-space-half); }
 .area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ou-space-1) var(--ou-space-3); align-items: start; }
