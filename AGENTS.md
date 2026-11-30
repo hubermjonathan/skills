@@ -7,7 +7,7 @@ them. Add a plugin only when a skill's audience matches none of the existing one
 ## Names
 
 - Name a skill that does a task by the task, verb first, with no prefix: `open-pr`,
-  `send-slack-message`, `create-qr-code`. Name a skill that holds a standard by its topic:
+  `send-slack-message`, `walk-through-pr`. Name a skill that holds a standard by its topic:
   `principles`, `technical-writing`.
 - The skill folder name and the `name` in frontmatter match.
 - Skill names stay unique across this repo and `hubermjonathan/skills-work`, whose skills install

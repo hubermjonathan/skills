@@ -93,7 +93,6 @@ Write for people and reach them.
 | Skill | What it does | User invoked |
 |-------|--------------|--------------|
 | [`brief`](plugins/communication/skills/brief/SKILL.md) | Turns an investigation, the session, or a block of text into a short, plain, non-technical version for someone outside the work | No |
-| [`create-qr-code`](plugins/communication/skills/create-qr-code/SKILL.md) | Makes a QR code for a link and shows it in the reply | No |
 | [`explain-by-example`](plugins/communication/skills/explain-by-example/SKILL.md) | Explains something in more depth by walking through one concrete example, step by step | No |
 | [`grill-me`](plugins/communication/skills/grill-me/SKILL.md) | Interviews you round by round to stress-test a plan, decision, or idea | No |
 | [`send-slack-message`](plugins/communication/skills/send-slack-message/SKILL.md) | Drafts and sends short Slack messages | No |
