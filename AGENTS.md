@@ -61,10 +61,6 @@ marketplace at `.agents/plugins/marketplace.json`, because Codex reads that file
 - A plugin's `dependencies` list each plugin whose skills it tells the agent to invoke by name,
   and each plugin whose skill one of its skills overlays, such as a `<topic>-conventions` skill
   that adds a company's rules to a public skill.
-- Some skills also ship to `OfferUp/ou-internal-tools` by `git-subdir`: the whole `communication`
-  plugin, and `walk-through-pr` on its own. When a skill that ships there invokes a skill outside
-  what ships, that marketplace needs a matching entry. Skills in `communication` invoke only skills
-  in `communication`.
 - Leave `version` out of the manifest, so each commit counts as a new version and an update always
   pulls it.
 - To rename a plugin, map its old name to its new name in `renames`, so existing installs follow
@@ -74,6 +70,15 @@ marketplace at `.agents/plugins/marketplace.json`, because Codex reads that file
 
 Every skill has one row in its plugin's table in `README.md`, and its **User invoked** cell matches
 `disable-model-invocation`. A new plugin gets its own table.
+
+## Copies in ou-internal-tools
+
+`OfferUp/ou-internal-tools` keeps copies of the whole `communication` plugin, in
+`claude-plugins/communication`, and of `walk-through-pr`, in `claude-plugins/pr-walkthrough`. This
+repo is their source. A change to one of those skills lands as a PR here, then as a PR there that
+copies it, so both copies stay the same. When a copied skill starts to invoke a skill the copies
+leave out, ou-internal-tools needs a plugin that has it. Skills in `communication` invoke only
+skills in `communication`.
 
 ## After a change
 
