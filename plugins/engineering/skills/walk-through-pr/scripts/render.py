@@ -57,7 +57,6 @@ KEY = [(r":::added", "box added", "Added"), (r":::removed", "box removed", "Remo
 HUNK = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 DIFF_KINDS = {"+": "add", "-": "del", " ": "ctx"}
 CONTEXT_STEP, SNIPPET, MAX_SOURCE = 20, 5, 1_000_000
-HLJS = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
 TEST_PATH = re.compile(r"(^|/)(tests?|__tests__|__fixtures__)/|\.(test|spec)\.[jt]sx?$|Tests?\.(java|kt)$|_test\.(go|py)$|(^|/)test_[^/]*\.py$")
 EXTERNAL = 'target="_blank" rel="noopener"'
 ICON = '<svg class="ou-icon ou-icon--sm" aria-hidden="true"><use href="#ou-external"/></svg>'
@@ -69,7 +68,7 @@ def esc(text):
 
 
 def lang(path):
-    return html.escape(path.rsplit(".", 1)[-1].lower())
+    return html.escape(path.rsplit("/", 1)[-1].rsplit(".", 1)[-1].lower())
 
 
 def inert_json(value):
@@ -618,7 +617,6 @@ def main(argv):
 </main>
 <div id="line-actions" class="actions" hidden><button type="button" class="pill" data-act="here">Comment here</button><a class="pill" data-act="gh" {EXTERNAL}>Comment on GitHub {ICON}</a></div>
 {sources}
-<script src="{HLJS}"></script>
 <script type="module">{PAGE_JS}</script>
 {mermaid}
 {sync}
@@ -764,13 +762,8 @@ tr.flash td, .fblock.flash { background-color: color-mix(in srgb, var(--ou-warni
 .can-comment .actions [data-act=here] { display: inline-flex; }
 .sketch.zoom { position: fixed; inset: var(--ou-space-3); z-index: 40; margin: 0; overflow: auto; cursor: zoom-out; box-shadow: 0 0 0 100vmax var(--ou-overlay-strong); }
 .sketch.zoom pre.diagram svg { max-width: none !important; min-width: 0 !important; width: 100%; height: auto; max-height: none; }
-.hljs-keyword, .hljs-selector-tag, .hljs-doctag { color: var(--sx-keyword); }
-.hljs-string, .hljs-regexp, .hljs-template-string { color: var(--sx-string); }
-.hljs-comment, .hljs-quote, .hljs-meta { color: var(--sx-comment); }
-.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-symbol, .hljs-selector-class, .hljs-selector-id { color: var(--sx-number); }
-.hljs-title, .hljs-type, .hljs-built_in, .hljs-section, .hljs-name, .hljs-tag { color: var(--sx-title); }
-:root { --sx-keyword: #cf222e; --sx-string: #0a3069; --sx-comment: #6e7781; --sx-number: #0550ae; --sx-title: #953800; }
-:root[data-theme="dark"] { --sx-keyword: #ff7b72; --sx-string: #a5d6ff; --sx-comment: #8b949e; --sx-number: #79c0ff; --sx-title: #ffa657; }
+td.c span { color: var(--shiki-light); }
+:root[data-theme="dark"] td.c span { color: var(--shiki-dark); }
 @media (max-width: 1100px) {
   .area { display: block; }
   .area > .code { position: static; max-height: none; overflow: visible; margin-top: var(--ou-space-3); }
@@ -847,35 +840,31 @@ function reveal(target) {
   }
 }
 
-function language(table) {
-  const lang = table.dataset.lang;
-  return window.hljs && hljs.getLanguage(lang) ? lang : null;
+const SHIKI = "https://cdn.jsdelivr.net/npm/shiki@4.6.0/+esm", THEMES = {light: "github-light-default", dark: "github-dark-default"};
+const ALIASES = {gradle: "groovy", plist: "xml", m: "objective-c"};
+let shiki;
+
+function highlighter() {
+  return shiki ??= import(SHIKI).then(s => s.createHighlighter({themes: Object.values(THEMES), langs: [], engine: s.createJavaScriptRegexEngine({forgiving: true})})
+    .then(h => ({h, langs: s.bundledLanguages}))).catch(() => null);
 }
 
-function split(html) {
-  const lines = [""], open = [];
-  for (const part of html.split(/(<span[^>]*>|<\/span>|\n)/)) {
-    if (part === "\n") {
-      lines[lines.length - 1] += "</span>".repeat(open.length);
-      lines.push(open.join(""));
-      continue;
-    }
-    if (part.startsWith("<span")) open.push(part);
-    else if (part === "</span>") open.pop();
-    lines[lines.length - 1] += part;
-  }
-  return lines;
+function token(t) {
+  const span = document.createElement("span");
+  span.textContent = t.content;
+  for (const [name, value] of Object.entries(t.htmlStyle || {})) span.style.setProperty(name, value);
+  return span;
 }
 
-function paint(table) {
-  const lang = language(table);
-  if (!lang) return;
+async function paint(table) {
+  const lang = ALIASES[table.dataset.lang] ?? table.dataset.lang, s = lang && await highlighter();
+  if (!s || !Object.hasOwn(s.langs, lang) || !await s.h.loadLanguage(lang).then(() => true, () => false)) return;
   table.dataset.hl = "1";
   const rows = [...table.querySelectorAll("tr.l")];
   for (const [side, keep] of [[r => r.dataset.n, () => true], [r => r.dataset.o, r => !r.dataset.n]]) {
     const run = rows.filter(side);
-    const html = split(hljs.highlight(run.map(r => r.cells[2].textContent).join("\n"), {language: lang, ignoreIllegals: true}).value);
-    run.forEach((r, i) => { if (keep(r)) r.cells[2].innerHTML = html[i]; });
+    const {tokens} = s.h.codeToTokens(run.map(r => r.cells[2].textContent).join("\n"), {lang, themes: THEMES, defaultColor: false});
+    run.forEach((r, i) => { if (keep(r)) r.cells[2].replaceChildren(...(tokens[i] || []).map(token)); });
   }
 }
 
