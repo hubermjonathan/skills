@@ -23,6 +23,10 @@ background process", not an agent's tool names. When a script needs to know abou
 such as where each one stores session logs, the script holds that list with an env var override,
 and the skill text stays generic.
 
+To ask the user set questions, such as which source to mine or which steps need them, a skill says
+"ask with the agent's tool for asking the user questions". It invokes `grill-me` only to interview
+the user in rounds until open decisions are settled, as `refine-ticket` does.
+
 ## Waiting
 
 When a skill waits on CI, a deploy, or a bot, say how to tell it's done from a signal the agent can
