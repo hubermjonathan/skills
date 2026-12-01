@@ -96,7 +96,7 @@ Write for people and reach them.
 | [`brief`](plugins/communication/skills/brief/SKILL.md) | Turns an investigation, the session, or a block of text into a short, plain, non-technical version for someone outside the work | No |
 | [`explain-by-example`](plugins/communication/skills/explain-by-example/SKILL.md) | Explains something in more depth by walking through one concrete example, step by step | No |
 | [`grill-me`](plugins/communication/skills/grill-me/SKILL.md) | Interviews you round by round to stress-test a plan, decision, or idea | No |
-| [`send-slack-message`](plugins/communication/skills/send-slack-message/SKILL.md) | Drafts and sends short Slack messages | No |
+| [`send-slack-message`](plugins/communication/skills/send-slack-message/SKILL.md) | Sends short Slack messages, or saves them as drafts in Slack | No |
 | [`show-me`](plugins/communication/skills/show-me/SKILL.md) | Shows a point as the smallest visual that makes it clear: pseudocode, a call or file tree, a diagram, or a diff-shaped sketch | No |
 | [`technical-writing`](plugins/communication/skills/technical-writing/SKILL.md) | Layered writing standard for chat replies, docs, PRs, tickets, and commits | No |
 | [`unslop`](plugins/communication/skills/unslop/SKILL.md) | Strips AI writing tells from PR bodies, tickets, Slack, and docs | No |
