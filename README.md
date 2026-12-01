@@ -74,13 +74,14 @@ Take a code change from ticket to merge.
 | [`principles`](plugins/engineering/skills/principles/SKILL.md) | Six principles for any change, read before shaping a solution and while implementing it | No |
 | [`write-code`](plugins/engineering/skills/write-code/SKILL.md) | Smallest change that solves the problem, then a simplification pass | No |
 | [`kill-comments`](plugins/engineering/skills/kill-comments/SKILL.md) | Deletes code comments and "what" docs so code is the what and docs are the why | No |
-| [`git`](plugins/engineering/skills/git/SKILL.md) | Branch, worktree, commit, and cleanup conventions | No |
+| [`git`](plugins/engineering/skills/git/SKILL.md) | Branch, worktree, commit, and post-merge cleanup conventions | No |
+| [`clean-up`](plugins/engineering/skills/clean-up/SKILL.md) | Removes dead branches, remote branches, worktrees, and old `.scratch` files across every repo, keeping what live conversations use, and lists other files safe to delete | No |
 | [`review-code`](plugins/engineering/skills/review-code/SKILL.md) | Reviews a PR against its ticket, optionally fixes the findings | No |
 | [`walk-through-pr`](plugins/engineering/skills/walk-through-pr/SKILL.md) | Builds a short page that maps a PR for a human reviewer: its changes grouped by area of impact in reading order, each main area with its before-and-after behavior and a sketch with the change marked, the callers the PR leaves alone, an overview sketch when several areas change, and each area's code beside it with the changed lines marked and a comment action on every line | No |
 | [`open-pr`](plugins/engineering/skills/open-pr/SKILL.md) | Opens a PR, ready for review, with a fixed title and body format | No |
 | [`push-pr`](plugins/engineering/skills/push-pr/SKILL.md) | Pushes to an open PR, then fixes its title and body to match | No |
 | [`comment-pr`](plugins/engineering/skills/comment-pr/SKILL.md) | Reads every kind of PR comment, including comments on its walkthrough page, and replies in the right place | No |
-| [`address-feedback`](plugins/engineering/skills/address-feedback/SKILL.md) | Sorts a PR's review feedback, makes and verifies the changes, pushes, and answers every comment | No |
+| [`address-feedback`](plugins/engineering/skills/address-feedback/SKILL.md) | Sorts a PR's review feedback, makes and verifies the changes, pushes, answers every comment, and requests a team again once its review is answered | No |
 | [`babysit-pr`](plugins/engineering/skills/babysit-pr/SKILL.md) | Drives a PR to green checks, answered comments, and approval | No |
 | [`verify`](plugins/engineering/skills/verify/SKILL.md) | Proves a change builds, passes the checks CI will run, and does what it says, in a blind subagent, and writes the PR's evidence | No |
 | [`write-test-plan`](plugins/engineering/skills/write-test-plan/SKILL.md) | Writes a before and after test plan an agent can run | No |
@@ -95,7 +96,7 @@ Write for people and reach them.
 | [`brief`](plugins/communication/skills/brief/SKILL.md) | Turns an investigation, the session, or a block of text into a short, plain, non-technical version for someone outside the work | No |
 | [`explain-by-example`](plugins/communication/skills/explain-by-example/SKILL.md) | Explains something in more depth by walking through one concrete example, step by step | No |
 | [`grill-me`](plugins/communication/skills/grill-me/SKILL.md) | Interviews you round by round to stress-test a plan, decision, or idea | No |
-| [`send-slack-message`](plugins/communication/skills/send-slack-message/SKILL.md) | Drafts and sends short Slack messages | No |
+| [`send-slack-message`](plugins/communication/skills/send-slack-message/SKILL.md) | Sends short Slack messages, or saves them as drafts in Slack | No |
 | [`show-me`](plugins/communication/skills/show-me/SKILL.md) | Shows a point as the smallest visual that makes it clear: pseudocode, a call or file tree, a diagram, or a diff-shaped sketch | No |
 | [`technical-writing`](plugins/communication/skills/technical-writing/SKILL.md) | Layered writing standard for chat replies, docs, PRs, tickets, and commits | No |
 | [`unslop`](plugins/communication/skills/unslop/SKILL.md) | Strips AI writing tells from PR bodies, tickets, Slack, and docs | No |

@@ -1,9 +1,8 @@
 ---
 name: git
 description: >
-  Branch, worktree, commit, and cleanup conventions. Use when making a branch or
-  worktree, committing, pushing, merging a PR or learning that one merged, or cleaning
-  up local branches and worktrees.
+  Branch, worktree, commit, and post-merge cleanup conventions. Use when making a branch
+  or worktree, committing, pushing, or merging a PR or learning that one merged.
 ---
 
 The user's instructions on naming win over everything below. These are the defaults.
@@ -28,17 +27,10 @@ The user's instructions on naming win over everything below. These are the defau
 - Push only when the user asks or the calling skill needs it.
 - Once a PR is open, add commits instead of rewriting history, and bring in the base with `git fetch` and `git merge origin/<base>` rather than a rebase. Rebase only when the user asks, then push with `--force-with-lease`, never `--force`.
 
-## Cleanup
-
-1. `git fetch --prune`.
-2. List worktrees and local branches. Mark for removal: branches merged or gone upstream, and worktrees whose branch is merged.
-3. Anything with uncommitted changes or unpushed commits is listed, not removed.
-4. Show the list and remove after the user confirms, or directly if they said to clean up everything: `git worktree remove`, then `git branch -D`.
-
 ## After a PR merges
 
 Clean up a PR's branch as soon as you merge the PR or learn that the user merged it. The merge is the user's approval, so go ahead without asking.
 
 1. `git fetch --prune`. If the remote branch is still there, delete it with `git push origin --delete <branch>`.
-2. Remove the PR's worktree and local branch as in step 4 of Cleanup. Step 3 still applies.
+2. Remove the PR's worktree with `git worktree remove`, then its local branch with `git branch -D`. Leave either one in place if it has uncommitted changes or commits the PR doesn't hold, and tell the user.
 3. Update the local default branch with `git pull --ff-only` in the checkout that has it.
