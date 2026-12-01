@@ -74,7 +74,8 @@ Take a code change from ticket to merge.
 | [`principles`](plugins/engineering/skills/principles/SKILL.md) | Six principles for any change, read before shaping a solution and while implementing it | No |
 | [`write-code`](plugins/engineering/skills/write-code/SKILL.md) | Smallest change that solves the problem, then a simplification pass | No |
 | [`kill-comments`](plugins/engineering/skills/kill-comments/SKILL.md) | Deletes code comments and "what" docs so code is the what and docs are the why | No |
-| [`git`](plugins/engineering/skills/git/SKILL.md) | Branch, worktree, commit, and cleanup conventions | No |
+| [`git`](plugins/engineering/skills/git/SKILL.md) | Branch, worktree, commit, and post-merge cleanup conventions | No |
+| [`clean-up`](plugins/engineering/skills/clean-up/SKILL.md) | Removes dead branches, remote branches, worktrees, and old `.scratch` files across every repo, keeping what live conversations use, and lists other files safe to delete | No |
 | [`review-code`](plugins/engineering/skills/review-code/SKILL.md) | Reviews a PR against its ticket, optionally fixes the findings | No |
 | [`walk-through-pr`](plugins/engineering/skills/walk-through-pr/SKILL.md) | Builds a short page that maps a PR for a human reviewer: its changes grouped by area of impact in reading order, each main area with its before-and-after behavior and a sketch with the change marked, the callers the PR leaves alone, an overview sketch when several areas change, and each area's code beside it with the changed lines marked and a comment action on every line | No |
 | [`open-pr`](plugins/engineering/skills/open-pr/SKILL.md) | Opens a PR, ready for review, with a fixed title and body format | No |
