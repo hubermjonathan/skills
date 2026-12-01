@@ -5,11 +5,22 @@ p = argparse.ArgumentParser(description="Sort every branch, worktree, remote bra
                             "into REMOVE, REVIEW, or KEEP, one line each with the reason.")
 p.add_argument("--root", action="append", help="folder whose child repos and .scratch folders to clean (default ~/Code)")
 p.add_argument("--keep", action="append", default=[], help="path or branch name to leave alone")
+p.add_argument("--keep-file", help="file with one --keep item per line")
 p.add_argument("--days", type=float, default=7, help="a .scratch entry is old after this many days untouched")
 p.add_argument("--apply", action="store_true", help="remove what the dry run marks REMOVE")
 a = p.parse_args()
 roots = [os.path.realpath(os.path.expanduser(r)) for r in (a.root or ["~/Code"])]
-keep = {os.path.realpath(os.path.expanduser(k)) if "/" in k and os.path.exists(os.path.expanduser(k)) else k for k in a.keep}
+items = a.keep + (open(a.keep_file).read().splitlines() if a.keep_file else [])
+
+
+def resolve(k):
+    for path in [os.path.expanduser(k)] + [os.path.join(r, k) for r in roots]:
+        if "/" in k and os.path.exists(path):
+            return os.path.realpath(path)
+    return k
+
+
+keep = {resolve(k.strip()) for k in items if k.strip()}
 
 
 def run(*cmd, cwd=None):
@@ -178,8 +189,12 @@ for repo in repos:
                 out("KEEP", "remote", name, ref, "asked to keep")
             elif any(pr["state"] == "OPEN" for pr in mine):
                 out("KEEP", "remote", name, ref, "open PR")
-            elif why := ("merged into " + default if ancestor(repo, ref, default) else None) or dead_by_pr(repo, tip, mine):
+            elif ancestor(repo, ref, default):
+                out("REMOVE", "remote", name, ref, "merged into " + default)
+            elif why := dead_by_pr(repo, tip, [pr for pr in mine if pr["state"] == "MERGED"]):
                 out("REMOVE", "remote", name, ref, why)
+            elif why := dead_by_pr(repo, tip, mine):
+                out("REVIEW", "remote", name, ref, why + " unmerged, so its branch may be kept on purpose")
             else:
                 out("REVIEW", "remote", name, ref, f"{git(repo, 'rev-list', '--count', f'{default}..{ref}')} commits not on {default}"
                     + (", no PR" if not mine else ""))
@@ -235,13 +250,14 @@ for row in sorted(rows, key=lambda r: (order[r["action"]], r["kind"], r["repo"],
     print(f"{row['action']:6} {row['kind']:8} {row['repo'] + ' ' if row['repo'] else ''}{row['item']}  ({row['why']}{size})")
 freed = sum(r["size"] for r in rows if r["action"] == "REMOVE")
 print(f"\n{sum(r['action'] == 'REMOVE' for r in rows)} to remove, {sum(r['action'] == 'REVIEW' for r in rows)} to review, "
-      f".scratch frees {freed / 1e9:.1f} GB" + ("" if a.apply else ". Dry run: nothing removed. Rerun with --apply."))
+      f".scratch holds {freed / 1e9:.1f} GB" + ("" if a.apply else ". Dry run: nothing removed. Rerun with --apply."))
 
 if a.apply:
-    failed = []
+    failed, trash = [], os.path.expanduser("~/.Trash")
     by_repo = {os.path.basename(r): r for r in repos}
     todo = [r for r in rows if r["action"] == "REMOVE"]
-    for r in todo:
+    stamp = time.strftime("%Y-%m-%d %H.%M.%S")
+    for i, r in enumerate(todo):
         repo, item = by_repo.get(r["repo"]), r["item"]
         if r["kind"] == "worktree":
             ok = git(repo, "worktree", "remove", item) if os.path.isdir(item) else ""
@@ -253,11 +269,11 @@ if a.apply:
             b = item.removeprefix("origin/")
             ok = git(repo, "push", "-q", "origin", "--delete", b)
             ok = "" if ok is not None or git(repo, "ls-remote", "--exit-code", "--heads", "origin", b) is None else None
+        elif os.path.isdir(trash):
+            dest = os.path.join(trash, f"{os.path.basename(item)} {stamp} {i}")
+            ok = "" if run("mv", item, dest) is not None else None
         else:
-            if os.path.isdir(item) and not os.path.islink(item):
-                shutil.rmtree(item, ignore_errors=True)
-            elif os.path.lexists(item):
-                os.remove(item)
+            shutil.rmtree(item, ignore_errors=True) if os.path.isdir(item) and not os.path.islink(item) else os.remove(item)
             ok = None if os.path.lexists(item) else ""
         if ok is None:
             failed.append(r)
