@@ -10,9 +10,9 @@ them. Add a plugin only when a skill's audience matches none of the existing one
   `send-slack-message`, `walk-through-pr`. Name a skill that holds a standard by its topic:
   `principles`, `technical-writing`.
 - The skill folder name and the `name` in frontmatter match.
-- Skill names stay unique across this repo, `hubermjonathan/skills-work`, and
-  `OfferUp/ou-internal-tools`, whose skills install beside these. `npx skills` installs skills flat
-  by name, and a bare `/<name>` runs a skill, so a reused name hides another.
+- Skill names stay unique across this repo and `hubermjonathan/skills-work`, whose skills install
+  beside these. `npx skills` installs skills flat by name, and a bare `/<name>` runs a skill, so a
+  reused name hides another.
 - Name a plugin for its audience, in kebab-case: `engineering`, `design-profile`.
 
 ## Agent agnostic
@@ -74,15 +74,6 @@ marketplace at `.agents/plugins/marketplace.json`, because Codex reads that file
 
 Every skill has one row in its plugin's table in `README.md`, and its **User invoked** cell matches
 `disable-model-invocation`. A new plugin gets its own table.
-
-## Copies in ou-internal-tools
-
-`OfferUp/ou-internal-tools` keeps copies of the whole `communication` plugin, in
-`claude-plugins/communication`, and of `walk-through-pr`, in `claude-plugins/pr-walkthrough`. This
-repo is their source. A change to one of those skills lands as a PR here, then as a PR there that
-copies it, so both copies stay the same. When a copied skill starts to invoke a skill the copies
-leave out, ou-internal-tools needs a plugin that has it. Skills in `communication` invoke only
-skills in `communication`.
 
 ## After a change
 
