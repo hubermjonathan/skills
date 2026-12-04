@@ -115,6 +115,6 @@ When the user wrote the PR and the page has a link, attach it to the PR descript
 
 `<sha>` is `headRefOid` from `meta.json`, the commit the page shows. The script puts a `Walkthrough` section right below the description's disclosure note, or at the top when there is none, replacing an earlier one. The section names that commit, and the script never prints the description.
 
-A published page can start out visible only to its author, and only the author can share it. Unless you know the PR's reviewers can open the page, pass `--share-note` on every attach. On the first attach, it adds a note asking the author to share the page and then add the `ready-for-review` label. Later attaches keep the note, and once someone deletes it, by hand or with `attach.sh <pr> --shared`, it stays gone.
+A published page can start out visible only to its author, and only the author can share it. Unless you know the PR's reviewers can open the page, pass `--share-note` on every attach. On the first attach, it adds a note asking the author to share the page and then mark the PR ready for review. Later attaches keep the note, and once someone deletes it, by hand or with `attach.sh <pr> --shared`, it stays gone.
 
 Reply with the page's link or path and the area names in reading order. Say whether the link was attached, that nothing else was posted, and that the description and comments weren't read.
