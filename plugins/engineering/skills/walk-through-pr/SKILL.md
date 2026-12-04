@@ -91,6 +91,8 @@ A name lists its first 10 hits, and `hits` counts them all. For a name the file 
 
 For `teams`, write one row for each owner in `owners.tsv`, so each team on a PR that spans several owners sees why it's there before reading any area. The page adds the team's file count and links to the areas that hold its files. `why` ties the team's files to what the PR is for, in one sentence. `what_changes` says what changes in the team's code, in two or three sentences, with the names and values it acts on. When a team's part is light, say what it can skip, such as "Only the lockfile changes."
 
+Then invoke the `technical-writing` and `unslop` skills on every prose field.
+
 ## Step 4: render
 
     python3 <this skill's directory>/scripts/render.py <data.json> <gather-out-dir> <page.html> <design-dir>
