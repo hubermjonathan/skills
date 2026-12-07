@@ -113,7 +113,6 @@ How agents run work, and how the skills improve.
 | [`find-transcript`](plugins/agents/skills/find-transcript/SKILL.md) | Finds this session's transcript, or lists where agents keep session transcripts | No |
 | [`pause`](plugins/agents/skills/pause/SKILL.md) | Holds off on changes to a topic while the agent explains or looks things up, until you settle it | Yes |
 | [`reflect`](plugins/agents/skills/reflect/SKILL.md) | Mines a session, this one by default, and turns learnings into skill, instruction file, or settings edits | Yes |
-| [`show-me-your-work`](plugins/agents/skills/show-me-your-work/SKILL.md) | Keeps a TSV decision log for long or unattended runs | No |
 | [`swarm`](plugins/agents/skills/swarm/SKILL.md) | Fans out parallel workers (slices or races) and returns one report. `review-code` uses it for multi-reviewer runs | No |
 
 ### Design profile

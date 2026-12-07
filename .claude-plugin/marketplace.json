@@ -23,7 +23,7 @@
     {
       "name": "agents",
       "displayName": "Agents",
-      "description": "Run agents and improve their skills: parallel workers, decision logs, session transcripts, and skill audits",
+      "description": "Run agents and improve their skills: parallel workers, session transcripts, and skill audits",
       "source": "./plugins/agents",
       "dependencies": ["communication"]
     },
