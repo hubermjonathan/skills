@@ -89,7 +89,7 @@ Take a code change from ticket to merge.
 
 ### Communication
 
-Write for people and reach them.
+Write for people and agents, and reach people.
 
 | Skill | What it does | User invoked |
 |-------|--------------|--------------|
@@ -101,6 +101,7 @@ Write for people and reach them.
 | [`show-me`](plugins/communication/skills/show-me/SKILL.md) | Shows a point as the smallest visual that makes it clear: pseudocode, a call or file tree, a diagram, or a diff-shaped sketch | No |
 | [`technical-writing`](plugins/communication/skills/technical-writing/SKILL.md) | Layered writing standard for chat replies, docs, PRs, tickets, and commits | No |
 | [`unslop`](plugins/communication/skills/unslop/SKILL.md) | Strips AI writing tells from PR bodies, tickets, Slack, and docs | No |
+| [`writing-for-agents`](plugins/communication/skills/writing-for-agents/SKILL.md) | Writes skills, CLAUDE.md, AGENTS.md, and prompts for subagents and other sessions | No |
 
 ### Agents
 
@@ -114,7 +115,6 @@ How agents run work, and how the skills improve.
 | [`reflect`](plugins/agents/skills/reflect/SKILL.md) | Mines a session, this one by default, and turns learnings into skill, instruction file, or settings edits | Yes |
 | [`show-me-your-work`](plugins/agents/skills/show-me-your-work/SKILL.md) | Keeps a TSV decision log for long or unattended runs | No |
 | [`swarm`](plugins/agents/skills/swarm/SKILL.md) | Fans out parallel workers (slices or races) and returns one report. `review-code` uses it for multi-reviewer runs | No |
-| [`writing-for-agents`](plugins/agents/skills/writing-for-agents/SKILL.md) | Writes skills, CLAUDE.md, AGENTS.md, and prompts for subagents and other sessions | No |
 
 ### Design profile
 

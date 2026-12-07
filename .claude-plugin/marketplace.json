@@ -17,7 +17,7 @@
     {
       "name": "communication",
       "displayName": "Communication",
-      "description": "Write for people and reach them: writing standards, briefs, visuals, and Slack messages",
+      "description": "Write for people and agents, and reach people: writing standards, briefs, visuals, Slack messages, and skills and prompts for agents",
       "source": "./plugins/communication"
     },
     {
