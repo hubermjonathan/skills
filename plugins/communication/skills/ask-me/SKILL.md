@@ -1,9 +1,9 @@
 ---
 name: ask-me
 description: >
-  Ask the user questions whose answers only they have, each with your pick first.
-  Use when a step needs the user's decision or input, and when another skill needs
-  to ask the user questions.
+  Ask the user questions with the agent's question tool, each with your pick first.
+  Use only when the user asks for this skill or to be asked with the question tool,
+  or when another skill says to invoke it.
 ---
 
 Ask with the agent's tool for asking the user questions, as many questions per call as it allows. When the questions take more than one call, make the next call as soon as the user answers.
