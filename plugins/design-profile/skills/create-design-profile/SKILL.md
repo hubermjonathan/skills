@@ -60,7 +60,7 @@ Then go to step 5.
 
 ### Pick the source
 
-When several candidates exist, ask which is canonical. A legacy native theme and a current web theme disagree, and mining the deprecated one poisons everything after it. If the source is a repo that isn't cloned or a file you can't read, ask for a path or an export instead of guessing. Ask whether the design system ships an icon set worth including. Ask all of these with the agent's tool for asking the user questions, as many per call as it takes. The user may see only the question, so each one says what it's about. Put your pick first, with its reason, so picking the first option accepts it.
+When several candidates exist, ask which is canonical. A legacy native theme and a current web theme disagree, and mining the deprecated one poisons everything after it. If the source is a repo that isn't cloned or a file you can't read, ask for a path or an export instead of guessing. Ask whether the design system ships an icon set worth including. Invoke the `ask-me` skill for all of these.
 
 ### Mine with one subagent per domain
 
