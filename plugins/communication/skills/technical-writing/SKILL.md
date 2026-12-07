@@ -3,8 +3,8 @@ name: technical-writing
 description: >
   Layered technical-writing standard: Diátaxis structure, Google developer style
   sentences, STE instruction rules, Global English syntax. Use for every chat reply,
-  and when writing or reviewing docs, RFCs, READMEs, PR descriptions, tickets, or
-  commit messages.
+  and when writing or reviewing docs, RFCs, proposals, READMEs, PR descriptions,
+  tickets, or commit messages.
 ---
 
 # Technical writing
@@ -47,7 +47,16 @@ Use the compass on a whole document or on one sentence.
 
 **Reference: facts for lookup.** Describe. Only describe. No instruction, no persuasion, no opinion. Be dry, complete, and sure. State facts, options, limits, and errors with no hedging. Mirror the structure of the thing described, so code and docs can be navigated together. Put material where readers expect it. Generate from code where possible, so it stays true.
 
-**Explanation: understanding and why.** One bounded topic, readable away from the product. Each title should tolerate an implicit "About..." in front. Anchor on a real why question. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
+**Explanation: understanding and why.** One bounded topic, readable away from the product. Each title should tolerate an implicit "About..." in front. Anchor on a real why question. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and in a proposal, nowhere else.
+
+**Proposal: the case for doing work.** A proposal argues for a decision, so it sits outside the compass. RFCs, design docs, and initiative briefs are proposals. Write one so the reader can pull out every claim and see what supports it. Precision makes it forceful, so add no emphasis and leave precise claims at full strength.
+
+- Put the position first, then the support, then the background. This order holds for the document, each section, and each paragraph. A summary of a change opens with the change, not its history.
+- Make each claim as strong as its evidence, and no stronger. "Never", "proves", and "isolates" need evidence that strong. An experiment estimates an effect.
+- Mark a value judgment as yours and argue for it, or cut it.
+- State the hypothesis as a claim a test could fail, and label it as the hypothesis.
+- Name the strongest objection first and answer it. Then give the other risks in order of weight.
+- Introduce every initiative, system, and term the reader hasn't met, or leave it out.
 
 Don't mix modes: no reference tables inside a tutorial, no tutorial hand-holding inside reference, no arguing inside a how-to. Split and link instead.
 
