@@ -64,7 +64,7 @@ When several candidates exist, ask which is canonical. A legacy native theme and
 
 ### Mine with one subagent per domain
 
-A design system is too large for one context, and its domains are independent. Spawn read-only subagents in parallel, one per domain of the named source:
+A design system is too large for one context, and its domains are independent. Invoke the `swarm` skill for read-only subagents in parallel, one per domain of the named source, and the `writing-for-agents` skill for their prompts:
 
 | Domain | Comes back with |
 |---|---|

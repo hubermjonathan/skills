@@ -47,17 +47,12 @@ Order main areas so that an area comes before any area whose changed lines use w
 
 Write the data in the shape `reference/page-data.md` gives. It holds each field's word cap.
 
-Write every prose field the way one engineer tells another: the point first, in plain words, as short as a reviewer can act on.
-
-- Keep what changes what the reviewer does or understands: the names, values, and conditions they act on. Leave out how you found them.
-- Say the effect, not the mechanism. "Looks up the full user profile on every badge count" becomes "fetches data it rarely needs on every badge count".
-- Write plain spoken sentences, one idea each, with periods over commas. Give each thing one name across the page. Say confidence once, where it matters.
-- Cut any sentence the reviewer wouldn't miss. Then check the other way: if they'd have to ask a follow-up before acting, add the answer.
+Invoke the `brief` skill for every prose field, with a reviewer as the reader and the field's word cap as the cap. Give each thing one name across the page.
 
 Two fields carry the detail of a main area, so keep their specifics:
 
 - **`behavior`**: before and after, each in a sentence or two, with the real values and conditions. For a new feature, `before` says what happens today without it, such as "The menu has no export option." Use `null` only when nothing a user or caller sees changes, as in a pure refactor or the removal of code nothing reaches. A new metric, log, or event is a change someone sees.
-- **`sketch`**: one diagram of the area as this PR leaves it, with the change marked. "Draw the sketch" below says how.
+- **`sketch`**: one diagram of the area as this PR leaves it, with the change marked. Invoke the `show-me` skill for it. "Draw the sketch" below says how.
 
 On a supporting area, set both to `null`, and the page shows it compact.
 

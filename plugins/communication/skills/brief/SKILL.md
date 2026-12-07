@@ -27,6 +27,7 @@ Work these out from the request. Ask only when the source is unclear.
 3. **Say the effect, not the mechanism.** "The notifications service was looking up the full user profile on every badge count" becomes "each notification was fetching data it rarely needs". A technical term stays only when the reader uses it too. Otherwise, say what it means for them.
 4. **Write it.** Plain spoken sentences, periods over commas, one idea per sentence. Give each thing one name. Say confidence once, where it matters ("confirmed", "likely"), not as stacked hedges.
 5. **Cut again.** Delete any sentence the reader would not miss. Then check the other way: if the reader would have to ask a follow-up before acting, add the answer.
+6. **Unslop it.** Invoke the `unslop` skill on the draft, and return the text it leaves.
 
 ## Output
 

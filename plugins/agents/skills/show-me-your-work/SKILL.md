@@ -68,7 +68,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Independent review of the trail
 
-Before handing back, get the trail reviewed by a fresh subagent. Self-review is not a substitute: the reviewer starts with no memory of the work. If your agent lets you pick the subagent's model, use a different one from the model that did the work, from the same provider. If your agent has no subagents, say in the Attention section that no independent review ran.
+Before handing back, get the trail reviewed by a fresh subagent. Invoke the `writing-for-agents` skill for its prompt. Self-review is not a substitute: the reviewer starts with no memory of the work. If your agent lets you pick the subagent's model, use a different one from the model that did the work, from the same provider. If your agent has no subagents, say in the Attention section that no independent review ran.
 
 The review prompt names the log path, the run id, and the transcript path, and asks for a scan, not a redo of the work. The reviewer flags what the user should pay attention to:
 

@@ -23,6 +23,6 @@ Write the plan for the code as it stands now, after any review fixes, not as the
    - **Negative cases:** nearby behavior that must not change. Before and after must match.
    - **Cleanup:** what to undo afterwards.
 6. Start with the happy path. Add edge cases only when the user asks or the ticket calls for them.
-7. The plan must stand alone. A new session reading only this file must be able to run it, so include ids, table names, environments, and commands. Leave out secrets.
+7. The plan must stand alone. Invoke the `writing-for-agents` skill for it: a new session reading only this file must be able to run it, so include ids, table names, environments, and commands. Leave out secrets.
 
 Reply with the file path.

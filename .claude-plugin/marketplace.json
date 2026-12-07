@@ -32,7 +32,7 @@
       "displayName": "Design profile",
       "description": "Create and use design profiles for HTML pages",
       "source": "./plugins/design-profile",
-      "dependencies": ["communication"]
+      "dependencies": ["communication", "agents"]
     }
   ],
   "renames": {
