@@ -93,6 +93,7 @@ Write for people and reach them.
 
 | Skill | What it does | User invoked |
 |-------|--------------|--------------|
+| [`ask-me`](plugins/communication/skills/ask-me/SKILL.md) | Asks you questions only you can answer, each with its pick first | No |
 | [`brief`](plugins/communication/skills/brief/SKILL.md) | Turns an investigation, the session, or a block of text into a short, plain, non-technical version for someone outside the work | No |
 | [`explain-by-example`](plugins/communication/skills/explain-by-example/SKILL.md) | Explains something in more depth by walking through one concrete example, step by step | No |
 | [`grill-me`](plugins/communication/skills/grill-me/SKILL.md) | Interviews you round by round to stress-test a plan, decision, or idea | No |
