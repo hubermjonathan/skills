@@ -75,7 +75,7 @@ awk "$bounds"'
     if (note) {
       print ""
       print "> [!IMPORTANT]"
-      print "> The walkthrough may be visible only to its author. Share it with the reviewers, with comment access, then add the `ready-for-review` label or delete this note."
+      print "> The walkthrough may be visible only to its author. Share it with the reviewers, with comment access, then mark this PR ready for review or delete this note."
     }
     print "<!-- /pr-walkthrough -->"
     print ""
