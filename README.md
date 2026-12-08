@@ -89,10 +89,11 @@ Take a code change from ticket to merge.
 
 ### Communication
 
-Write for people and reach them.
+Write for people and agents, and reach people.
 
 | Skill | What it does | User invoked |
 |-------|--------------|--------------|
+| [`ask-me`](plugins/communication/skills/ask-me/SKILL.md) | Asks you questions only you can answer, each with its pick first | No |
 | [`brief`](plugins/communication/skills/brief/SKILL.md) | Turns an investigation, the session, or a block of text into a short, plain, non-technical version for someone outside the work | No |
 | [`explain-by-example`](plugins/communication/skills/explain-by-example/SKILL.md) | Explains something in more depth by walking through one concrete example, step by step | No |
 | [`grill-me`](plugins/communication/skills/grill-me/SKILL.md) | Interviews you round by round to stress-test a plan, decision, or idea | No |
@@ -100,6 +101,7 @@ Write for people and reach them.
 | [`show-me`](plugins/communication/skills/show-me/SKILL.md) | Shows a point as the smallest visual that makes it clear: pseudocode, a call or file tree, a diagram, or a diff-shaped sketch | No |
 | [`technical-writing`](plugins/communication/skills/technical-writing/SKILL.md) | Layered writing standard for chat replies, docs, PRs, tickets, and commits | No |
 | [`unslop`](plugins/communication/skills/unslop/SKILL.md) | Strips AI writing tells from PR bodies, tickets, Slack, and docs | No |
+| [`writing-for-agents`](plugins/communication/skills/writing-for-agents/SKILL.md) | Writes skills, CLAUDE.md, AGENTS.md, and prompts for subagents and other sessions | No |
 
 ### Agents
 
@@ -111,9 +113,7 @@ How agents run work, and how the skills improve.
 | [`find-transcript`](plugins/agents/skills/find-transcript/SKILL.md) | Finds this session's transcript, or lists where agents keep session transcripts | No |
 | [`pause`](plugins/agents/skills/pause/SKILL.md) | Holds off on changes to a topic while the agent explains or looks things up, until you settle it | Yes |
 | [`reflect`](plugins/agents/skills/reflect/SKILL.md) | Mines a session, this one by default, and turns learnings into skill, instruction file, or settings edits | Yes |
-| [`show-me-your-work`](plugins/agents/skills/show-me-your-work/SKILL.md) | Keeps a TSV decision log for long or unattended runs | No |
 | [`swarm`](plugins/agents/skills/swarm/SKILL.md) | Fans out parallel workers (slices or races) and returns one report. `review-code` uses it for multi-reviewer runs | No |
-| [`writing-for-agents`](plugins/agents/skills/writing-for-agents/SKILL.md) | Writes skills, CLAUDE.md, AGENTS.md, and prompts for subagents and other sessions | No |
 
 ### Design profile
 

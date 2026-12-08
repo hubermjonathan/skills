@@ -55,13 +55,13 @@ Run `scripts/skill-audit.py check expectations.json events.tsv`. It prints how m
 
 ## 5. Read the misses
 
-A rate does not say what to fix. For each rule under about 80%, find each miss's transcript by its session id in the session store, read it around the timestamp, and sort the miss into one kind:
+A rate does not say what to fix. For each rule under about 80%, invoke the `find-transcript` skill for the session stores, find each miss's transcript by its session id, read it around the timestamp, and sort the miss into one kind:
 
 - **Should have fired.** The work matched, and the skill would have changed the result. These are the findings.
 - **Rule too broad.** The tool call matched, but the work was not what the skill is for, such as a commit inside a test fixture. Tighten the rule and rerun the check.
 - **Done right without it.** The agent followed the skill's rules anyway, often because the user's instructions repeat them.
 
-A subagent's session is its own transcript, so a skill its parent loaded does not count for it. With many misses, spawn one background subagent per rule, each with the rule, its misses, and the session store path.
+A subagent's session is its own transcript, so a skill its parent loaded does not count for it. With many misses, invoke the `swarm` skill for one background subagent per rule, each with the rule, its misses, and the session store path, and the `writing-for-agents` skill for their prompts.
 
 ## 6. Test the fixes
 

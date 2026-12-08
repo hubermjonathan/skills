@@ -1,5 +1,7 @@
 # Repo conventions
 
+Invoke the `writing-for-agents` skill before you write or edit a skill or this file.
+
 Each plugin is a folder at `plugins/<plugin>/`, with one folder per skill at
 `plugins/<plugin>/skills/<name>/SKILL.md`. Plugins split by audience, the people who would install
 them. Add a plugin only when a skill's audience matches none of the existing ones.
@@ -23,6 +25,10 @@ background process", not an agent's tool names. When a script needs to know abou
 such as where each one stores session logs, the script holds that list with an env var override,
 and the skill text stays generic.
 
+To ask the user set questions, such as which source to mine or which steps need them, a skill
+invokes `ask-me`. It invokes `grill-me` only to interview the user in rounds until open decisions
+are settled, as `refine-ticket` does.
+
 ## Waiting
 
 When a skill waits on CI, a deploy, or a bot, say how to tell it's done from a signal the agent can
@@ -38,6 +44,10 @@ skill may still invoke another skill for work its own stage needs, the way `open
 evidence from `verify`.
 
 ## Invocation
+
+A skill that needs another skill's work invokes it by name at the step that needs it, as in
+"invoke the `brief` skill". It never counts on the other skill's description to trigger.
+Dependencies can't form a cycle, so `agents` names no `engineering` skill.
 
 Choose model-invoked or user-invoked as `writing-for-agents` describes. Mirror the choice in both
 harnesses, so it never differs by agent:
