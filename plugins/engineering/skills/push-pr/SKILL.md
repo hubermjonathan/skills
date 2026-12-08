@@ -18,12 +18,12 @@ description: >
 ## Pushing
 
 - If the push brings in the base, first compare GitHub's recorded base, `gh pr view <n> --json baseRefOid`, with `git rev-parse origin/<base>`. If they differ, run `gh pr edit <n> --base <base>` to refresh it. Otherwise GitHub diffs against the stale base and shows the base's newer commits as the PR's own, which pulls in unrelated reviewers and CI and can dismiss an approval.
-- Push the way the `git` skill says.
+- Invoke the `git` skill, and push the way it says.
 - If the PR was approved, tell the user a new push may dismiss the approval.
 
 ## After pushing
 
-1. Reread the title and body against the full diff, `git diff origin/<base>...HEAD`. Fix anything no longer true without asking: a reverted fix still claimed, a new change not mentioned, a scope that grew or shrank, a stale version in a bullet. Keep the format from the `open-pr` skill, including the note at the top. If the body has no note, add it. Keep the `Walkthrough` section below the note, between its `<!-- pr-walkthrough -->` markers. Apply with `gh pr edit <n> --title ... --body-file ...`.
+1. Reread the title and body against the full diff, `git diff origin/<base>...HEAD`. Fix anything no longer true without asking: a reverted fix still claimed, a new change not mentioned, a scope that grew or shrank, a stale version in a bullet. Invoke the `technical-writing` and `unslop` skills on what you rewrite. Keep the title and body format: invoke the `open-pr` skill and follow its Title and Body sections, including the note at the top. If the body has no note, add it. Keep the `Walkthrough` section below the note, between its `<!-- pr-walkthrough -->` markers. Apply with `gh pr edit <n> --title ... --body-file ...`.
 2. Mark what the push made outdated, in place. Never change evidence or the walkthrough beyond that: only a new run replaces them.
    - For each part of `Evidence` whose `Ran on` commit the new head is past, replace that `Ran on` line with:
 

@@ -27,7 +27,7 @@ Findings ranked most severe first. Each one: `file:line`, what is wrong, a concr
 
 Only when the user asks:
 
-- Fix what is worth fixing with the smallest change. Decline the rest with a reason.
+- Fix what is worth fixing: invoke the `write-code` skill for the smallest change. Decline the rest with a reason.
 - Write every finding and its outcome to a working file named `<pr-number>-review.md`.
 
-Never post review comments, approve, or request changes unless the user asks.
+Never post review comments, approve, or request changes unless the user asks. To post comments, invoke the `comment-pr` skill, and invoke the `technical-writing` and `unslop` skills on each one.

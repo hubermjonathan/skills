@@ -13,7 +13,7 @@ Prove the change works, and write the evidence that shows it. A claim with no pr
 
 ## Run it blind
 
-Spawn a background subagent for the steps below, so the agent that wrote the change doesn't grade it. Give it the branch, the base, the ticket, and the claims to prove, and nothing of the session's reasoning. The claims are the ticket's asks, plus the PR body's `Why` and `Change` when there is a body. If your agent has no subagents, run the steps yourself and say so in the report.
+Spawn a background subagent for the steps below, so the agent that wrote the change doesn't grade it. Invoke the `writing-for-agents` skill for its prompt. Give it the branch, the base, the ticket, and the claims to prove, and nothing of the session's reasoning. The claims are the ticket's asks, plus the PR body's `Why` and `Change` when there is a body. If your agent has no subagents, run the steps yourself and say so in the report.
 
 The verifier never edits the change. It runs, records, and reports. Fixing is the caller's job, and the caller runs this skill again after a fix.
 
@@ -40,7 +40,7 @@ Everything here runs locally. Testing the change deployed, such as on staging, i
 
 ## 3. Evidence
 
-When no check failed and every claim is proven, write the `Checks and claims` part of the PR body's `Evidence` section, in the format the `open-pr` skill sets: the commit it ran on, the real output for each check and claim, trimmed to the lines that show the result, and each check that couldn't run, with its error. If the PR is open, replace only that part. Otherwise return it to the caller.
+When no check failed and every claim is proven, write the `Checks and claims` part of the PR body's `Evidence` section. Invoke the `open-pr` skill for its format, and follow only its rules for that part: the commit it ran on, the real output for each check and claim, trimmed to the lines that show the result, and each check that couldn't run, with its error. If the PR is open, replace only that part. Otherwise return it to the caller.
 
 ## Report
 

@@ -1,5 +1,7 @@
 # Repo conventions
 
+Invoke the `writing-for-agents` skill before you write or edit a skill or this file.
+
 Each plugin is a folder at `plugins/<plugin>/`, with one folder per skill at
 `plugins/<plugin>/skills/<name>/SKILL.md`. Plugins split by audience, the people who would install
 them. Add a plugin only when a skill's audience matches none of the existing ones.
@@ -7,7 +9,7 @@ them. Add a plugin only when a skill's audience matches none of the existing one
 ## Names
 
 - Name a skill that does a task by the task, verb first, with no prefix: `open-pr`,
-  `send-slack-message`, `create-qr-code`. Name a skill that holds a standard by its topic:
+  `send-slack-message`, `walk-through-pr`. Name a skill that holds a standard by its topic:
   `principles`, `technical-writing`.
 - The skill folder name and the `name` in frontmatter match.
 - Skill names stay unique across this repo and `hubermjonathan/skills-work`, whose skills install
@@ -22,6 +24,10 @@ models, or file paths: say "invoke the `x` skill", "spawn a background subagent"
 background process", not an agent's tool names. When a script needs to know about specific agents,
 such as where each one stores session logs, the script holds that list with an env var override,
 and the skill text stays generic.
+
+To ask the user set questions, such as which source to mine or which steps need them, a skill
+invokes `ask-me`. It invokes `grill-me` only to interview the user in rounds until open decisions
+are settled, as `refine-ticket` does.
 
 ## Waiting
 
@@ -38,6 +44,10 @@ skill may still invoke another skill for work its own stage needs, the way `open
 evidence from `verify`.
 
 ## Invocation
+
+A skill that needs another skill's work invokes it by name at the step that needs it, as in
+"invoke the `brief` skill". It never counts on the other skill's description to trigger.
+Dependencies can't form a cycle, so `agents` names no `engineering` skill.
 
 Choose model-invoked or user-invoked as `writing-for-agents` describes. Mirror the choice in both
 harnesses, so it never differs by agent:
