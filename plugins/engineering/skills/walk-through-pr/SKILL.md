@@ -2,8 +2,8 @@
 name: walk-through-pr
 description: >
   Build a page that maps a GitHub PR for its reviewers, with its changes grouped
-  into areas of impact and each area's code beside it, and link it from the PR
-  description. Use when someone wants a map of a PR before reviewing it, or asks
+  into areas of impact and each area's code beside it, and link it in a PR
+  comment. Use when someone wants a map of a PR before reviewing it, or asks
   for a PR walkthrough or review prep.
 ---
 
@@ -11,13 +11,13 @@ description: >
 
 Build one page that a reviewer can take in fast and review from. The page is a map, not a verdict, and it's short: every sentence is written to be read once and acted on. Each area's code sits beside its prose, with the lines its change rows point at marked, so the reviewer reads the diff without leaving the page.
 
-To only delete the share note, run `<this skill's directory>/scripts/attach.sh <pr> --shared` and stop.
+To only delete the share note, run `<this skill's directory>/scripts/attach.sh <pr> --shared` and stop. To only mark the walkthrough outdated after a push, run `<this skill's directory>/scripts/attach.sh <pr> --outdated` and stop.
 
 ## The two hard rules
 
 **1. You are not reviewing.** No findings, no severities, no bugs, no questions, and no approve or block. When something deserves a second look, read the code until you know what it does, and state that as a fact in the row of the change it bears on, or in a `reach` note when it's about a caller outside the PR. The reviewer judges it. If the user wants a review, that's the `review-code` skill.
 
-**2. The PR description and comments are off limits.** Don't read the PR body or any comment, and don't pass them to a subagent. `scripts/gather.sh` leaves them out, and `scripts/attach.sh` edits the description without showing it to you. Every sentence on the page traces to the diff or the repo, so the reviewer doesn't inherit the author's framing of their own change. Commit subjects are author prose too: use them only as a hint about which files belong together, and to find ticket keys. Code comments are author prose as well, and they go stale. Take what the code does from the code, take only the why from a comment, and state a fact only when the code shows it.
+**2. The PR description and comments are off limits.** Don't read the PR body or any comment, and don't pass them to a subagent. `scripts/gather.sh` leaves them out, and `scripts/attach.sh` posts its comment without showing you the description or any other comment. Every sentence on the page traces to the diff or the repo, so the reviewer doesn't inherit the author's framing of their own change. Commit subjects are author prose too: use them only as a hint about which files belong together, and to find ticket keys. Code comments are author prose as well, and they go stale. Take what the code does from the code, take only the why from a comment, and state a fact only when the code shows it.
 
 ## Step 1: gather
 
@@ -100,18 +100,18 @@ It prints every error and warning. Fix the data and run it again until it writes
 
 The page shows the PR at one commit. Check who wrote the PR: compare `author.login` in `meta.json` with `gh api user -q .login`.
 
-When the user wrote it, the new page replaces the walkthrough already attached, so reviewers keep one link and their comments stay in one place. Run:
+When the user wrote it, the new page replaces the walkthrough already posted, so reviewers keep one link and their comments stay in one place. Run:
 
     <this skill's directory>/scripts/attach.sh <pr> --url
 
-It prints the link of the walkthrough attached to the PR, or nothing. Publish the page as an artifact if your agent can: to that link when it printed one, and as a new artifact otherwise. When someone else wrote the PR, publish a new artifact. Give it a one-sentence description naming the PR, and grant it the `comments` capability in composer-only mode, `{"comments": {"composer_only": true}}`, so a reviewer can comment on a line from the page. If your agent can't publish, give the user the file's path, since a file has no link to attach.
+It prints the link of the walkthrough posted on the PR, or nothing. Publish the page as an artifact if your agent can: to that link when it printed one, and as a new artifact otherwise. When someone else wrote the PR, publish a new artifact. Give it a one-sentence description naming the PR, and grant it the `comments` capability in composer-only mode, `{"comments": {"composer_only": true}}`, so a reviewer can comment on a line from the page. If your agent can't publish, give the user the file's path, since a file has no link to attach.
 
-When the user wrote the PR and the page has a link, attach it to the PR description:
+When the user wrote the PR and the page has a link, post it in a PR comment:
 
     <this skill's directory>/scripts/attach.sh <pr> <url> <sha> [--share-note]
 
-`<sha>` is `headRefOid` from `meta.json`, the commit the page shows. The script puts a `Walkthrough` section right below the description's disclosure note, or at the top when there is none, replacing an earlier one. The section names that commit, and the script never prints the description.
+`<sha>` is `headRefOid` from `meta.json`, the commit the page shows. The script posts a comment that links the page and names that commit. When it posted one before, it edits that comment instead, so the PR keeps one.
 
 A published page can start out visible only to its author, and only the author can share it. Unless you know the PR's reviewers can open the page, pass `--share-note` on every attach. On the first attach, it adds a note asking the author to share the page and then mark the PR ready for review. Later attaches keep the note, and once someone deletes it, by hand or with `attach.sh <pr> --shared`, it stays gone.
 
-Reply with the page's link or path and the area names in reading order. Say whether the link was attached, that nothing else was posted, and that the description and comments weren't read.
+Reply with the page's link or path and the area names in reading order. Say whether the link was posted, that nothing else was posted, and that the description and other comments weren't read.
