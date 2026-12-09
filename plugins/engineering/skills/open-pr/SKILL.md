@@ -10,12 +10,11 @@ The user's instructions win over the defaults below.
 
 1. If an open PR already covers this change, invoke the `push-pr` skill on its branch instead, and stop here.
 2. Remove debug output and stray files from the diff. For comments and docs, invoke the `kill-comments` skill.
-3. Bump a version only when the repo, the user, or another skill says to.
-4. Invoke the `git` skill, then commit and push.
-5. Invoke the `verify` skill for the `Checks and claims` evidence, unless the caller already has evidence for the head commit.
-6. Write the title and body in the format below, and invoke the `technical-writing` and `unslop` skills on them.
-7. Open it with `gh pr create`, ready for review, or with `--draft` when the caller asks for a draft.
-8. Reply with the PR url.
+3. Invoke the `git` skill, then commit and push.
+4. Invoke the `verify` skill for the `Checks and claims` evidence, unless the caller already has evidence for the head commit.
+5. Write the title and body in the format below, and invoke the `technical-writing` and `unslop` skills on them.
+6. Open it with `gh pr create`, ready for review, or with `--draft` when the caller asks for a draft.
+7. Reply with the PR url.
 
 ## Title
 
@@ -39,7 +38,7 @@ Then the sections, in this order:
 
     ## Change
     The smallest visual of the change. Then up to 3 bullets for what the visual
-    doesn't show, such as a version bump. Identifiers in backticks.
+    doesn't show, such as a new dependency. Identifiers in backticks.
 
     ## Evidence
     ### Checks and claims
@@ -61,7 +60,7 @@ Rules:
 
 - For `Why`, invoke the `brief` skill, with a PM as the reader, capped at 1 to 3 sentences.
 - For `Change`, invoke the `show-me` skill and pick the smallest visual of the diff, such as a diff-shaped call tree or pseudocode.
-- `Checks and claims` under `Evidence` comes from step 5. A skill that tests the change deployed adds its own part below it, such as `Staging`, with its own `Ran on` line. Each skill replaces only its own part. It embeds the real output of what was run, in a code block, trimmed to the lines that show the result, and names the commit it ran on. Never restate a result in your own words. A test plan's results can be a table of step, before, after, and result instead of the two bullets. To add a screenshot, reference its file in the body as `![alt](./shot.png)`. Pass the same file to `gh pr create --attach` or `gh pr edit --attach`, which uploads it and replaces the path with its URL. If nothing was run, write "Not run" and why.
+- `Checks and claims` under `Evidence` comes from step 4. A skill that tests the change deployed adds its own part below it, such as `Staging`, with its own `Ran on` line. Each skill replaces only its own part. It embeds the real output of what was run, in a code block, trimmed to the lines that show the result, and names the commit it ran on. Never restate a result in your own words. A test plan's results can be a table of step, before, after, and result instead of the two bullets. To add a screenshot, reference its file in the body as `![alt](./shot.png)`. Pass the same file to `gh pr create --attach` or `gh pr edit --attach`, which uploads it and replaces the path with its URL. If nothing was run, write "Not run" and why.
 - For a docs-only change, `Why` is one sentence, and `Evidence` and `Risk` are left out.
 - `Follow up` is optional. Leave it out rather than writing "none".
 - Keep it short. Most bodies fit on one screen. Outside `Change`, a table or code block goes in only when prose cannot say it as well.
