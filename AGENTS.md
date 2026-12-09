@@ -49,6 +49,8 @@ A skill that needs another skill's work invokes it by name at the step that need
 "invoke the `brief` skill". It never counts on the other skill's description to trigger.
 Dependencies can't form a cycle, so `agents` names no `engineering` skill.
 
+A skill whose work a company may add its own rules to invokes `<topic>-conventions` first, if one is installed, as `send-slack-message` does with `slack-conventions`. Its callers name only the skill. No plugin here provides a conventions skill, so the hook adds no dependency.
+
 Choose model-invoked or user-invoked as `writing-for-agents` describes. Mirror the choice in both
 harnesses, so it never differs by agent:
 

@@ -6,6 +6,8 @@ description: >
   person, post in a channel or thread, or draft a Slack message.
 ---
 
+First, invoke the `slack-conventions` skill if one is installed. Its rules win over the steps below.
+
 1. Resolve every target before writing. Look up the channel id with a channel search and each person's user id with a user search. Never post to a channel name you have not resolved, and ask if a search returns more than one match.
 2. For a thread, read the whole thread first, not just the linked message.
 3. Write the text. When the user or the calling skill gives the exact text, use it word for word. Otherwise, invoke the `brief` skill for it, capped at 1 to 3 sentences plus links. Then apply the Slack specifics:
