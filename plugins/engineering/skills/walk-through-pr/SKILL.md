@@ -13,6 +13,8 @@ Build one page that a reviewer can take in fast and review from. The page is a m
 
 To only delete the share note, run `<this skill's directory>/scripts/attach.sh <pr> --shared` and stop. To only mark the walkthrough outdated after a push, run `<this skill's directory>/scripts/attach.sh <pr> --outdated` and stop.
 
+Before you build a page, invoke the `walk-through-pr-conventions` skill if one is installed. Its rules win over this skill's defaults.
+
 ## The two hard rules
 
 **1. You are not reviewing.** No findings, no severities, no bugs, no questions, and no approve or block. When something deserves a second look, read the code until you know what it does, and state that as a fact in the row of the change it bears on, or in a `reach` note when it's about a caller outside the PR. The reviewer judges it. If the user wants a review, that's the `review-code` skill.
