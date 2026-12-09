@@ -1,9 +1,8 @@
 ---
 name: babysit-pr
 description: >
-  Drive a pull request to mergeable: green checks, every comment answered, required
-  approval in. Use when asked to babysit or watch a PR, get its checks passing, or
-  get it ready to merge.
+  Use when asked to babysit or watch a PR, get its checks passing, or get it ready to
+  merge.
 ---
 
 ## Start

@@ -1,9 +1,8 @@
 ---
 name: refine-ticket
 description: >
-  Get a ticket ready to build: settled requirements, checkable acceptance criteria,
-  the technical facts a builder needs, and for a bug, a reproduction. Use when handed
-  a ticket to refine, or when a ticket is too vague to build from.
+  Use when handed a ticket to refine or get ready to build, or when a ticket is too
+  vague to build from.
 ---
 
 You get one ticket ready to build. A ticket is ready when someone who never saw the discussion could build and test it from the ticket alone. Stop at what the change must do and why: how to build it is the `plan-implementation` skill's job.

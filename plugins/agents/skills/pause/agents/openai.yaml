@@ -1,5 +1,5 @@
 interface:
   display_name: "Pause"
-  short_description: "Hold off on changes until a question is settled"
+  short_description: "Hold off on changes until you decide"
 policy:
   allow_implicit_invocation: false

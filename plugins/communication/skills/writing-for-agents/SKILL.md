@@ -1,9 +1,8 @@
 ---
 name: writing-for-agents
 description: >
-  Writing documents and prompts for agents. Use when creating or editing skills,
-  modifying AGENTS.md or CLAUDE.md, or writing a prompt for a subagent, a workflow
-  agent, or another session (a handoff prompt).
+  Use when creating or editing a skill, AGENTS.md, or CLAUDE.md, or writing a prompt
+  for a subagent, a workflow agent, or another session, such as a handoff prompt.
 ---
 
 # Writing for agents

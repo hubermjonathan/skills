@@ -1,10 +1,8 @@
 ---
 name: address-feedback
 description: >
-  Act on a pull request's review feedback: decide what each comment needs, make
-  and verify the changes, push them, and answer every comment. Use when asked to
-  address or fix review feedback, and when a PR gets new review comments or
-  changes requested.
+  Use when asked to address or fix a PR's review feedback, and when a PR gets new
+  review comments or changes requested.
 ---
 
 Feedback is every unanswered comment on the PR and on its walkthrough page, from people and from reviewer bots. Invoke the `comment-pr` skill to read it and for every reply. One run handles all of it, so comments that arrive together need one run.

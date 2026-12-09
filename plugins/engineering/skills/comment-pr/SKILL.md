@@ -1,9 +1,8 @@
 ---
 name: comment-pr
 description: >
-  Read and reply to pull request comments in the right place. Use when replying to
-  a review comment, posting a comment on a PR, or when another skill needs to read
-  or reply to a PR's feedback.
+  Use when replying to a PR review comment, posting a comment on a PR, or when another
+  skill needs to read or reply to a PR's feedback.
 ---
 
 ## Where comments live

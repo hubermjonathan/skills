@@ -77,7 +77,7 @@ Take a code change from ticket to merge.
 | [`git`](plugins/engineering/skills/git/SKILL.md) | Branch, worktree, commit, and post-merge cleanup conventions | No |
 | [`clean-up`](plugins/engineering/skills/clean-up/SKILL.md) | Removes dead branches, remote branches, worktrees, and old `.scratch` files across every repo, keeping what live conversations use, and lists other files safe to delete | No |
 | [`review-code`](plugins/engineering/skills/review-code/SKILL.md) | Reviews a PR against its ticket, optionally fixes the findings | No |
-| [`walk-through-pr`](plugins/engineering/skills/walk-through-pr/SKILL.md) | Builds a short page that maps a PR for a human reviewer: its changes grouped by area of impact in reading order, each main area with its before-and-after behavior and a sketch with the change marked, the callers the PR leaves alone, an overview sketch when several areas change, and each area's code beside it with the changed lines marked and a comment action on every line | No |
+| [`walk-through-pr`](plugins/engineering/skills/walk-through-pr/SKILL.md) | Builds a page that maps a PR for its reviewers, and links it in a PR comment | No |
 | [`open-pr`](plugins/engineering/skills/open-pr/SKILL.md) | Opens a PR, ready for review, with a fixed title and body format | No |
 | [`push-pr`](plugins/engineering/skills/push-pr/SKILL.md) | Pushes to an open PR, then fixes its title and body to match | No |
 | [`comment-pr`](plugins/engineering/skills/comment-pr/SKILL.md) | Reads every kind of PR comment, including comments on its walkthrough page, and replies in the right place | No |

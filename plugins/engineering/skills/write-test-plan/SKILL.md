@@ -1,9 +1,8 @@
 ---
 name: write-test-plan
 description: >
-  Write a test plan an agent can run against a deployed environment, before and
-  after a change, to prove the change works. Use when a change needs a test plan
-  for staging or another environment, or a plan a later session can run.
+  Use when a change needs a test plan an agent can run before and after it on staging
+  or another deployed environment, or a plan a later session can run.
 ---
 
 Write the plan for the code as it stands now, after any review fixes, not as the plan intended it.

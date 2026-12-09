@@ -1,10 +1,8 @@
 ---
 name: verify
 description: >
-  Prove a change works before anyone reviews it: it builds, passes the checks CI
-  will run, and does what its ticket and PR say, then write the evidence for the
-  PR body. Use before opening or pushing to a PR, after changing code to address
-  feedback, and when asked to verify, test, or prove a change.
+  Use before opening or pushing to a PR, after changing code to address feedback, and
+  when asked to verify, test, or prove a change works.
 ---
 
 # Verify

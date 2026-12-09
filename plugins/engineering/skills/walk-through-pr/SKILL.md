@@ -1,10 +1,8 @@
 ---
 name: walk-through-pr
 description: >
-  Build a page that maps a GitHub PR for its reviewers, with its changes grouped
-  into areas of impact and each area's code beside it, and link it in a PR
-  comment. Use when someone wants a map of a PR before reviewing it, or asks
-  for a PR walkthrough or review prep.
+  Use when someone wants a map of a PR before reviewing it, or asks for a PR
+  walkthrough or review prep.
 ---
 
 # Walk through a PR

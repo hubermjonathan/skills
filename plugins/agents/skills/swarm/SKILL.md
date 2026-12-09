@@ -1,9 +1,9 @@
 ---
 name: swarm
 description: >
-  Fan out N parallel workers, drain them, and return one report. Use for multi-
-  reviewer code review, parallel coverage of separate slices, races on the same
-  brief, or parallel exploration, and when another skill needs parallel workers.
+  Use when work needs parallel workers merged into one report: a multi-reviewer code
+  review, separate slices covered in parallel, a race on one brief, or parallel
+  exploration, and when another skill needs parallel workers.
 ---
 
 # Swarm
