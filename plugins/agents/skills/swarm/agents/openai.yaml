@@ -1,3 +1,3 @@
 interface:
   display_name: "Swarm"
-  short_description: "Fan out parallel workers, drain them, and return one report"
+  short_description: "Run parallel workers and merge their reports"

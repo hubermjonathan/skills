@@ -1,9 +1,8 @@
 ---
 name: send-slack-message
 description: >
-  Draft and send Slack messages: review asks, status updates, questions to a
-  teammate, and ticket links posted into a thread. Use when asked to message a
-  person, post in a channel or thread, or draft a Slack message.
+  Use when asked to message a person, post in a Slack channel or thread, or draft a
+  Slack message, such as a review ask, a status update, or a question to a teammate.
 ---
 
 First, invoke the `slack-conventions` skill if one is installed. Its rules win over the steps below.

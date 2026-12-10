@@ -1,9 +1,8 @@
 ---
 name: write-code
 description: >
-  How to implement a change: smallest code that solves the problem, repo conventions
-  first, one simplification pass before handing off. Use when implementing a plan,
-  building a feature, fixing a bug, or making any code change.
+  Use when implementing a plan, building a feature, fixing a bug, or making any code
+  change.
 ---
 
 1. Know the ask. Work from the plan or the user's request. If a decision is open, ask. If several are, invoke the `grill-me` skill.

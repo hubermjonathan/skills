@@ -10,27 +10,27 @@
     {
       "name": "engineering",
       "displayName": "Engineering",
-      "description": "Take a code change from ticket to merge: plan it, write it, review it, open and push the PR, and test it",
+      "description": "Take a code change from ticket to merge",
       "source": "./plugins/engineering",
       "dependencies": ["communication", "agents", "design-profile"]
     },
     {
       "name": "communication",
       "displayName": "Communication",
-      "description": "Write for people and agents, and reach people: writing standards, briefs, visuals, Slack messages, and skills and prompts for agents",
+      "description": "Write for people and agents, and reach people",
       "source": "./plugins/communication"
     },
     {
       "name": "agents",
       "displayName": "Agents",
-      "description": "Run agents and improve their skills: parallel workers, session transcripts, and skill audits",
+      "description": "Run agents and improve their skills",
       "source": "./plugins/agents",
       "dependencies": ["communication"]
     },
     {
       "name": "design-profile",
       "displayName": "Design profile",
-      "description": "Create and use design profiles for HTML pages",
+      "description": "Style HTML pages with a design system",
       "source": "./plugins/design-profile",
       "dependencies": ["communication", "agents"]
     }

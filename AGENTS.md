@@ -27,7 +27,7 @@ and the skill text stays generic.
 
 To ask the user set questions, such as which source to mine or which steps need them, a skill
 invokes `ask-me`. It invokes `grill-me` only to interview the user in rounds until open decisions
-are settled, as `refine-ticket` does.
+are settled.
 
 ## Waiting
 
@@ -60,8 +60,9 @@ harnesses, so it never differs by agent:
 | User-invoked | adds `disable-model-invocation: true` | adds `policy.allow_implicit_invocation: false` | Human-facing: a one-line summary read while browsing slash commands |
 
 `agents/openai.yaml` holds Codex-only presentation metadata, `interface.display_name` and
-`interface.short_description`, plus the policy for a user-invoked skill. Every other agent ignores
-it, so nothing else goes there.
+`interface.short_description`, plus the policy for a user-invoked skill. The short description is
+a few plain words on what the skill does. Every other agent ignores the file, so nothing else goes
+there.
 
 ## Manifests
 
@@ -70,6 +71,8 @@ it, so nothing else goes there.
 manifest, so no plugin has a manifest of its own. Don't add a Codex
 marketplace at `.agents/plugins/marketplace.json`, because Codex reads that file ahead of this one.
 
+- A plugin's `description` says what the plugin is for in a few words. Its README table lists the
+  skills.
 - A plugin's `dependencies` list each plugin whose skills it tells the agent to invoke by name,
   and each plugin whose skill one of its skills overlays, such as a `<topic>-conventions` skill
   that adds a company's rules to a public skill.

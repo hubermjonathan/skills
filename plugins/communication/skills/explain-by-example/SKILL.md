@@ -1,10 +1,9 @@
 ---
 name: explain-by-example
 description: >
-  Explain something already said in more depth by walking through one concrete
-  example, step by step. Use when the user asks for more detail on a finding, a
-  decision, a bug, or how something works, asks for an example, or says they don't
-  follow an explanation.
+  Use when the user asks for more detail on something already said, such as a finding,
+  a decision, a bug, or how something works, asks for a concrete example, or says they
+  don't follow an explanation.
 ---
 
 # Explain by example

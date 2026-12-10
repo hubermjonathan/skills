@@ -1,9 +1,8 @@
 ---
 name: unslop
 description: >
-  Cut AI writing tells from prose a person outside the session reads: PR bodies,
-  tickets, Slack messages, and docs. Use on that prose, or when asked to make text
-  sound less like AI.
+  Use as a last pass on prose a person outside the session reads, such as PR bodies,
+  tickets, Slack messages, and docs, and when asked to make text sound less like AI.
 ---
 
 # Unslop

@@ -1,8 +1,7 @@
 ---
 name: find-transcript
 description: >
-  Find this session's transcript file, or list where agents keep session transcripts.
-  Use when a skill or task needs the full record of the current session, or needs to
+  Use when a skill or task needs this session's transcript file, or needs to find or
   read past sessions.
 ---
 

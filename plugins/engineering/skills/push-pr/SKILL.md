@@ -1,9 +1,8 @@
 ---
 name: push-pr
 description: >
-  Push new commits to an open pull request and keep the PR honest: base up to date,
-  title and body still true. Use when pushing to a branch that has an open PR, or
-  when a PR's title or body needs to catch up with new commits or a base change.
+  Use when pushing to a branch that has an open PR, or when a PR's title or body needs
+  to catch up with new commits or a base change.
 ---
 
 ## Before pushing

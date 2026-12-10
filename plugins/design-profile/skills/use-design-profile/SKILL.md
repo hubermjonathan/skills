@@ -1,9 +1,8 @@
 ---
 name: use-design-profile
 description: >
-  Style a self-contained HTML page with a named design profile: its grammar, design
-  tokens, and icon sprite. Use when building, editing, or reviewing an HTML page or
-  artifact that should follow a design profile. Requires the profile name.
+  Use when building, editing, or reviewing an HTML page or artifact that should follow
+  a named design profile. Requires the profile name.
 ---
 
 # Use a design profile

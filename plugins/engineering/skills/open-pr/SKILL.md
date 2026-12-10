@@ -1,9 +1,8 @@
 ---
 name: open-pr
 description: >
-  Open a pull request with a short title and a body in a fixed format. Use when
-  asked to open a PR or put a change up for review, after finishing a change that
-  needs review, or when another skill needs the PR title and body format.
+  Use when asked to open a PR or put a change up for review, after finishing a change
+  that needs review, or when another skill needs the PR title and body format.
 ---
 
 The user's instructions win over the defaults below.

@@ -1,8 +1,7 @@
 ---
 name: run-test-plan
 description: >
-  Run a test plan against a deployed environment and record evidence for every
-  step. Use when a change needs checking on staging or another environment, when
+  Use when a change needs checking on staging or another deployed environment, when
   handed a test plan to run, or when another skill needs before and after results.
 ---
 

@@ -1,9 +1,8 @@
 ---
 name: review-code
 description: >
-  Review a pull request or diff against the ticket that asked for it, then
-  optionally address the findings. Use when asked to review a PR or a set of
-  changes, or to check a change against its ticket.
+  Use when asked to review a PR, a diff, or a set of changes, or to check a change
+  against its ticket.
 ---
 
 Review what was asked for against what was built.

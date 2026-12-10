@@ -1,8 +1,8 @@
 ---
 name: git
 description: >
-  Branch, worktree, commit, and post-merge cleanup conventions. Use when making a branch
-  or worktree, committing, pushing, or merging a PR or learning that one merged.
+  Use when making a branch or worktree, committing, pushing, or merging a PR or
+  learning that one merged.
 ---
 
 The user's instructions on naming win over everything below. These are the defaults.

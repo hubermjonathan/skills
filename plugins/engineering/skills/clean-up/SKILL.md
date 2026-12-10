@@ -1,9 +1,8 @@
 ---
 name: clean-up
 description: >
-  Clean up every repo on this machine: dead local and remote branches, dead worktrees, and
-  old .scratch files, then list other folders and files that look safe to delete. Use when
-  asked to clean up branches, worktrees, or scratch files, or to free disk space.
+  Use when asked to clean up dead branches, worktrees, or old .scratch files across
+  this machine's repos, or to free disk space.
 ---
 
 # Clean up

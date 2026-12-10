@@ -1,10 +1,9 @@
 ---
 name: brief
 description: >
-  Turn an investigation, the session so far, or a block of text into a short, plain,
-  non-technical version for a person to read. Use when asked for a short, concise,
-  or non-technical version of something, a summary for a person or channel, or text
-  under a length limit, and when another skill needs text written for someone outside
+  Use when asked for a short, concise, plain, or non-technical version of an
+  investigation, the session, or a block of text, a summary for a person or channel,
+  or text under a length limit, and when another skill needs text for someone outside
   the work.
 ---
 

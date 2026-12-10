@@ -1,9 +1,8 @@
 ---
 name: plan-implementation
 description: >
-  Plan how to build a ready ticket before any code is written: the approach, what
-  it touches, and the check that proves each acceptance criterion. Use when starting
-  work on a ticket, or when asked how a change should be built.
+  Use when starting work on a ready ticket, before any code is written, or when asked
+  how a change should be built.
 ---
 
 You plan how to build one ticket. The `write-code` skill builds from your plan, so you write no code here.
