@@ -27,7 +27,7 @@ and the skill text stays generic.
 
 To ask the user set questions, such as which source to mine or which steps need them, a skill
 invokes `ask-me`. It invokes `grill-me` only to interview the user in rounds until open decisions
-are settled, as `refine-ticket` does.
+are settled.
 
 ## Waiting
 
