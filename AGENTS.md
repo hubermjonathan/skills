@@ -51,7 +51,7 @@ Dependencies can't form a cycle, so `agents` names no `engineering` skill.
 `communication` stands alone: its skills invoke only `communication` skills, so it needs no other
 plugin.
 
-A skill whose work a company may add its own rules to invokes `<topic>-conventions` first, if one is installed, as `send-slack-message` does with `slack-conventions`. Its callers name only the skill. No plugin here provides a conventions skill, so the hook adds no dependency.
+A skill whose work a company may add its own rules to invokes `<topic>-conventions` first, if one is installed, as `send-slack-message` does with `slack-conventions`. Its callers name only the skill. The hook adds no dependency. A plugin here may ship its own conventions skill beside the skill it covers, as `engineering` does with `walk-through-pr-conventions`, and that skill defers to any other installed conventions skill of the same name.
 
 Choose model-invoked or user-invoked as `writing-for-agents` describes. Mirror the choice in both
 harnesses, so it never differs by agent:

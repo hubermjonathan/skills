@@ -77,6 +77,7 @@ Take a code change from ticket to merge.
 | [`clean-up`](plugins/engineering/skills/clean-up/SKILL.md) | Removes dead branches, remote branches, worktrees, and old `.scratch` files across every repo, keeping what live conversations use, and lists other files safe to delete | No |
 | [`review-code`](plugins/engineering/skills/review-code/SKILL.md) | Reviews a PR against its ticket, optionally fixes the findings | No |
 | [`walk-through-pr`](plugins/engineering/skills/walk-through-pr/SKILL.md) | Builds a page that maps a PR for its reviewers, and links it in a PR comment | No |
+| [`walk-through-pr-conventions`](plugins/engineering/skills/walk-through-pr-conventions/SKILL.md) | Styles the walkthrough page with the `offerup` design profile, unless another conventions skill is installed | No |
 | [`open-pr`](plugins/engineering/skills/open-pr/SKILL.md) | Opens a PR, ready for review, with a fixed title and body format | No |
 | [`push-pr`](plugins/engineering/skills/push-pr/SKILL.md) | Pushes to an open PR, then fixes its title and body to match | No |
 | [`comment-pr`](plugins/engineering/skills/comment-pr/SKILL.md) | Reads every kind of PR comment, including comments on its walkthrough page, and replies in the right place | No |
