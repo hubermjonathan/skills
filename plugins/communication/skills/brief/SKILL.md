@@ -1,9 +1,10 @@
 ---
 name: brief
 description: >
-  Use when asked for a short, plain, or non-technical version of an investigation, the
-  session, or a block of text, a summary for a person or channel, or text under a
-  length limit, and when another skill needs text for someone outside the work.
+  Use when asked for a short, concise, plain, or non-technical version of an
+  investigation, the session, or a block of text, a summary for a person or channel,
+  or text under a length limit, and when another skill needs text for someone outside
+  the work.
 ---
 
 # Brief
