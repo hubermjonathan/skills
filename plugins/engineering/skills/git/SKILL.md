@@ -31,6 +31,7 @@ The user's instructions on naming win over everything below. These are the defau
 
 Clean up a PR's branch as soon as you merge the PR or learn that the user merged it. The merge is the user's approval, so go ahead without asking.
 
-1. `git fetch --prune`. If the remote branch is still there, delete it with `git push origin --delete <branch>`.
-2. Remove the PR's worktree with `git worktree remove`, then its local branch with `git branch -D`. Leave either one in place if it has uncommitted changes or commits the PR doesn't hold, and tell the user.
-3. Update the local default branch with `git pull --ff-only` in the checkout that has it.
+1. `git fetch --prune`.
+2. If the remote branch is still there, move each open PR based on it to the default branch first, since deleting a PR's base branch closes the PR. List them with `gh pr list --base <branch>`, and run `gh pr edit <n> --base <default>` on each. Then delete the branch with `git push origin --delete <branch>`.
+3. Remove the PR's worktree with `git worktree remove`, then its local branch with `git branch -D`. Leave either one in place if it has uncommitted changes or commits the PR doesn't hold, and tell the user.
+4. Update the local default branch with `git pull --ff-only` in the checkout that has it.
