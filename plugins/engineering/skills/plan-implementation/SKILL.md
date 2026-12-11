@@ -9,7 +9,7 @@ You plan how to build one ticket. The `write-code` skill builds from your plan, 
 
 1. Read the whole ticket.
 2. Read the code the change touches: the files, their callers and tests, and the repo's agent instruction file, such as `AGENTS.md`.
-3. Invoke the `principles` skill, then choose the approach: the smallest change that meets every acceptance criterion. When the ticket and the code leave real choices between approaches, invoke the `grill-me` skill to settle them with the user.
+3. Invoke the `principles` skill, then choose the approach: the smallest change that meets every acceptance criterion. When the ticket and the code leave real choices between approaches, invoke the `grill-me` skill to settle them with the user. Leaving an approach the ticket names, such as a client or an example it points to, is one of those choices.
 4. Write the plan to a working file named `<ticket-key>-plan.md`, with these sections:
    - **Approach**: what changes, in a few sentences.
    - **Files and surfaces**: each file, endpoint, schema, or config the change touches, and what changes there.
