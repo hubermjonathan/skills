@@ -64,7 +64,7 @@ Fix the most frequent classes now, one commit each. Prove each check before you 
 - It passes on today's code across its whole scope.
 - The same command runs locally and in CI.
 
-An exception is for an occurrence you tried to fix and couldn't, and that failed attempt is its reason. It goes on the offending line, with the reason, an expiry date, and a human's approval.
+An exception is for an occurrence you tried to fix and couldn't, and that failed attempt is its reason. It goes on the offending line, with the reason and a human's approval. Add an expiry date only when your team owns the fix. When only another team can fix it, name that team in the reason.
 
 **Done when:** each check has its failing run on the past mistake and its passing run on today's code recorded, with the commands and their output, and each exception has its failed attempt recorded.
 
