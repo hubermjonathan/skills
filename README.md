@@ -110,6 +110,7 @@ How agents run work, and how the skills improve.
 | Skill | What it does | User invoked |
 |-------|--------------|--------------|
 | [`audit-skills`](plugins/agents/skills/audit-skills/SKILL.md) | Measures from past session transcripts how often each skill loads when it should, and proposes fixes for the misses | Yes |
+| [`correct`](plugins/agents/skills/correct/SKILL.md) | Finds mistakes agents keep repeating, reads why in the sessions that made them, and changes the repo so the next agent takes the right path | No |
 | [`find-transcript`](plugins/agents/skills/find-transcript/SKILL.md) | Finds this session's transcript, or lists where agents keep session transcripts | No |
 | [`pause`](plugins/agents/skills/pause/SKILL.md) | Holds off on changes to a topic while the agent explains or looks things up, until you settle it | Yes |
 | [`reflect`](plugins/agents/skills/reflect/SKILL.md) | Mines a session, this one by default, and turns learnings into skill, instruction file, or settings edits | Yes |
