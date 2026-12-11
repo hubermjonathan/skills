@@ -86,6 +86,7 @@ Take a code change from ticket to merge.
 | [`verify`](plugins/engineering/skills/verify/SKILL.md) | Proves a change builds, passes the checks CI will run, and does what it says, in a blind subagent, and writes the PR's evidence | No |
 | [`write-test-plan`](plugins/engineering/skills/write-test-plan/SKILL.md) | Writes a before and after test plan an agent can run | No |
 | [`run-test-plan`](plugins/engineering/skills/run-test-plan/SKILL.md) | Runs a test plan against an environment and records evidence for each step | No |
+| [`correct`](plugins/engineering/skills/correct/SKILL.md) | Finds mistakes agents keep repeating, reads why in the sessions that made them, and changes the repo so the next agent takes the right path | Yes |
 
 ### Communication
 
