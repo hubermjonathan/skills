@@ -1,7 +1,8 @@
 ---
 name: correct
-description: Find the mistakes agents keep repeating in a repo, read why in their sessions, and change the repo so the next agent takes the right path.
-disable-model-invocation: true
+description: >
+  Use only when the user asks for this skill, or asks to stop agents from repeating a mistake in a
+  repo.
 ---
 
 # Correct
