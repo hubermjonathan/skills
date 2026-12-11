@@ -64,9 +64,9 @@ Fix the most frequent classes now, one commit each. Prove each check before you 
 - It passes on today's code across its whole scope.
 - The same command runs locally and in CI.
 
-Exceptions go on the offending line, with a reason, an expiry date, and a human's approval.
+An exception is for an occurrence you tried to fix and couldn't, and that failed attempt is its reason. It goes on the offending line, with the reason, an expiry date, and a human's approval.
 
-**Done when:** each check has its failing run on the past mistake and its passing run on today's code recorded, with the commands and their output.
+**Done when:** each check has its failing run on the past mistake and its passing run on today's code recorded, with the commands and their output, and each exception has its failed attempt recorded.
 
 ## 6. Keep the rule table
 
