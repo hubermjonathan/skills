@@ -34,8 +34,6 @@ Read the agent's reasoning at the point where it chose the wrong path, and name 
 
 ## 3. Pick the highest level that works
 
-Invoke the `principles` skill.
-
 Work down the levels and stop at the first that removes the class. Levels 1 and 2 often pair: make the right path cheap, then make the wrong one fail.
 
 1. **Architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy. When the class can't be removed, still cut the cost that step 2 found pushing agents off the right path, such as with a helper that makes the right import one line, or by fixing the example agents copy.
